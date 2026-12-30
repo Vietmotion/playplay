@@ -12,609 +12,143 @@
             box-sizing: border-box;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+
+        body { background:#080808; color:white; font-family:Arial,sans-serif; }
+        header, main { width:min(92%, 1020px, max(780px, 91vh)); margin:auto; }
+        header, nav { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        header { padding:24px 0 30px; }
+        h1, main span { font:1000 44px/.95 'Arial Black',Arial,sans-serif; letter-spacing:-.095em; transform:rotate(-5deg); -webkit-text-stroke:.035em }
+        nav button { background:white; color:black; border:0; border-radius:24px; padding:10px 18px; font:bold 15px Arial; cursor:pointer }
+        nav button:hover { background:#ffed37 }
+        #userEmail { max-width:18vw; overflow:hidden; text-overflow:ellipsis }
+        main { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,1.45vw,22px); padding-bottom:36px }
+        main > * {
+            position:relative; container-type:inline-size; aspect-ratio:5/7;
+            background:var(--paper); color:#080808; border:0; border-radius:11% / 8%;
+            text-align:left; text-decoration:none; cursor:pointer; font-family:Arial,sans-serif;
+        }
+        main strong { position:absolute; left:9%; top:7%; text-transform:uppercase;
+            font:1000 17cqw/.87 'Arial Black',Arial,sans-serif; letter-spacing:-.075em; -webkit-text-stroke:.035em }
+        main :is(:first-child,:last-child) > strong { font-size:15cqw }
+        main i { position:absolute; width:88%; aspect-ratio:1; left:6%; bottom:11%;
+            background:url(img/cards.png) var(--pos) / 300% 200%; filter:url(#ink); transition:transform .18s ease-out }
+        main [data-game=gunrider] i { background:url(img/gun-rider.png) center / contain no-repeat; filter:none; mix-blend-mode:multiply; width:82%; left:9% }
+        main [data-game=spacepong] i { background:url(img/space-pong.png) center / contain no-repeat; filter:none; width:94%; left:3%; bottom:9% }
+        main span, main b { position:absolute; bottom:6%; left:9%; font-size:7cqw }
+        main b { left:auto; right:9%; font:900 5cqw/1 'Arial Black',Arial,sans-serif; letter-spacing:-.05em }
+        main button:disabled { cursor:default; opacity:1 }
+        main > :focus-visible { outline:3px solid white; outline-offset:4px }
+        @media (prefers-reduced-motion:no-preference) {
+            main > :is(:hover,:focus-visible):not(:disabled) i { transform:translateY(-3%) rotate(-5deg) }
+        }
+        @media(max-width:680px){
+            main { grid-template-columns:repeat(2,1fr) }
+            h1 { font-size:32px }
+            #userEmail { display:none!important }
+            nav { gap:4px }
+            nav button { font-size:13px; padding:8px }
         }
 
-        @keyframes glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(78, 205, 196, 0.3), inset 0 0 20px rgba(78, 205, 196, 0.1); }
-            50% { box-shadow: 0 0 40px rgba(78, 205, 196, 0.6), inset 0 0 30px rgba(78, 205, 196, 0.2); }
-        }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.8; }
-        }
-
-        body {
-            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
-            font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
-            padding: 0;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        #menuBar {
-            width: 100%;
-            height: 70px;
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            padding: 0 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            border-bottom: 1px solid rgba(78, 205, 196, 0.2);
-            position: relative;
-            z-index: 10;
-        }
-
-        #homeButton {
-            padding: 12px 28px;
-            font-size: 15px;
-            font-weight: 600;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            letter-spacing: 0.5px;
-        }
-
-        #homeButton:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-        }
-
-        #homeButton:active {
-            transform: translateY(0);
-        }
-
-        #pageTitle {
-            font-size: 64px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #4ecdc4 0%, #44a8d8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 30px rgba(78, 205, 196, 0.3);
-            margin: 60px 0 15px 0;
-            text-align: center;
-            letter-spacing: -2px;
-            animation: slideIn 0.8s ease-out;
-            position: relative;
-            z-index: 5;
-        }
-
-        #subtitle {
-            font-size: 20px;
-            color: rgba(255, 255, 255, 0.7);
-            text-align: center;
-            margin-bottom: 40px;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-            animation: slideIn 0.8s ease-out 0.2s both;
-            position: relative;
-            z-index: 5;
-        }
-
-        #categoryMenu {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 50px;
-            position: relative;
-            z-index: 5;
-            flex-wrap: wrap;
-            padding: 0 20px;
-        }
-
-        .categoryBtn {
-            padding: 10px 24px;
-            font-size: 14px;
-            font-weight: 600;
-            background: rgba(78, 205, 196, 0.15);
-            color: #4ecdc4;
-            border: 2px solid rgba(78, 205, 196, 0.3);
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            letter-spacing: 0.5px;
-            text-transform: capitalize;
-        }
-
-        .categoryBtn:hover {
-            background: rgba(78, 205, 196, 0.25);
-            border-color: rgba(78, 205, 196, 0.6);
-            transform: translateY(-2px);
-        }
-
-        .categoryBtn.active {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        #gamesContainer {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 40px 20px 80px 20px;
-            max-width: 1900px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 5;
-        }
-
-        .gameCard {
-            background: rgba(26, 26, 46, 0.6);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(78, 205, 196, 0.3);
-            border-radius: 20px;
-            padding: 0;
-            width: calc(20% - 16px);
-            min-width: 280px;
-            height: 550px;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow: hidden;
-            animation: slideIn 1s ease-out;
-        }
-
-        .gameCard:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .gameCard:hover {
-            transform: translateY(-15px);
-            border-color: rgba(78, 205, 196, 0.8);
-            box-shadow: 0 20px 60px rgba(78, 205, 196, 0.3), inset 0 0 30px rgba(78, 205, 196, 0.1);
-            background: rgba(26, 26, 46, 0.8);
-        }
-
-        .gameThumbnail {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            transition: transform 0.6s ease-out, filter 0.6s ease-out;
-            position: relative;
-            cursor: pointer;
-        }
-        
-        .gameCard > div:first-child {
-            cursor: pointer;
-            overflow: hidden;
-            position: relative;
-        }
-        
-        .gameCard > div:first-child::after {
-            content: '▶';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            font-size: 60px;
-            color: rgba(255, 255, 255, 0.9);
-            text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 10;
-            pointer-events: none;
-        }
-        
-        .gameCard > div:first-child:hover::after {
-            transform: translate(-50%, -50%) scale(1);
-        }
-        
-        .gameCard > div:first-child:hover .gameThumbnail {
-            transform: scale(1.15);
-            filter: brightness(1.3) contrast(1.1);
-        }
-
-        .playCountBadge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
-            color: #4ecdc4;
-            padding: 8px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            border: 1px solid rgba(78, 205, 196, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .gameCardContent {
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-        }
-
-        .gameCard h2 {
-            color: #4ecdc4;
-            font-size: 28px;
-            margin-bottom: 12px;
-            text-shadow: 0 0 20px rgba(78, 205, 196, 0.4);
-            font-weight: 700;
-        }
-
-        .gameCard p {
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 15px;
-            margin-bottom: 20px;
-            line-height: 1.7;
-            font-weight: 300;
-            flex: 1;
-        }
-
-        .gameTagsContainer {
-            margin-bottom: 25px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .gameCard .gameTag {
-            display: inline-block;
-            background: linear-gradient(135deg, rgba(78, 205, 196, 0.15) 0%, rgba(68, 168, 216, 0.15) 100%);
-            color: #4ecdc4;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            border: 1px solid rgba(78, 205, 196, 0.3);
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease-out;
-        }
-
-        .gameCard .gameTag:hover {
-            background: linear-gradient(135deg, rgba(78, 205, 196, 0.25) 0%, rgba(68, 168, 216, 0.25) 100%);
-            border-color: rgba(78, 205, 196, 0.6);
-        }
-
-        .playButton {
-            display: none;
-        }
-
-        .playButton:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
-            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-        }
-
-        .playButton:active {
-            transform: translateY(-1px);
-        }
-
-        .comingSoon {
-            opacity: 0.7;
-        }
-
-        .comingSoon .gameThumbnail {
-            filter: grayscale(1) brightness(0.8);
-        }
-
-        .comingSoon h2 {
-            color: #888;
-        }
-
-        .comingSoon p {
-            color: rgba(255, 255, 255, 0.5);
-        }
-
-        .comingSoon .gameTag {
-            color: #666;
-            border-color: rgba(100, 100, 100, 0.3);
-            background: rgba(100, 100, 100, 0.1);
-        }
-
-        .comingSoon .playButton {
-            background: rgba(100, 100, 100, 0.4);
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-
-        .comingSoon .playButton:hover {
-            transform: none;
-            box-shadow: none;
-        }
-
-        /* Auth Modal Styles */
         #authModal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
+            margin:auto; width:min(400px,94vw); max-height:94dvh;
+            background:#ffed37; color:#080808; border:3px solid; border-radius:30px;
+            padding:clamp(18px,5vw,30px); text-align:center;
         }
-
-        #authModal.active {
-            display: flex;
+        #authModal::backdrop { background:#000a; backdrop-filter:blur(4px) }
+        #authModal button { cursor:pointer; color:inherit; font:bold 16px Arial }
+        #authTitle {
+            display:flex; align-items:center; gap:12px; margin-bottom:20px;
+            font:900 clamp(29px,8vw,42px)/1 'Arial Black',Arial,sans-serif;
+            text-transform:uppercase; letter-spacing:-.065em;
         }
-
-        .authContainer {
-            background: rgba(26, 26, 46, 0.95);
-            border: 2px solid rgba(78, 205, 196, 0.4);
-            border-radius: 20px;
-            padding: 40px;
-            width: 90%;
-            max-width: 400px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        #authTitle::after {
+            content:''; width:62px; aspect-ratio:1;
+            background:url(img/cards.png) 100% 100% / 300% 200%; filter:url(#ink);
         }
-
-        .authContainer h2 {
-            color: #4ecdc4;
-            font-size: 32px;
-            margin-bottom: 30px;
-            text-align: center;
+        #authModal .authClose {
+            position:absolute; right:14px; top:14px; width:38px; height:38px;
+            background:white; border:2px solid; border-radius:50%; font-size:24px;
         }
-
-        .authForm input {
-            width: 100%;
-            padding: 12px 16px;
-            margin-bottom: 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(78, 205, 196, 0.3);
-            border-radius: 8px;
-            color: white;
-            font-size: 14px;
-            font-family: 'Poppins', sans-serif;
+        .googleLogin, .authForm input, #authSubmit {
+            width:100%; min-height:49px; background:white; border:2px solid #080808;
+            border-radius:13px; padding:12px 14px; font:16px Arial;
         }
-
-        .authForm input:focus {
-            outline: none;
-            border-color: #4ecdc4;
-        }
-
-        .authForm button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .authForm button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-        }
-
-        .authToggle {
-            text-align: center;
-            margin-top: 20px;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 14px;
-        }
-
-        .authToggle a {
-            color: #4ecdc4;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        .authClose {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: white;
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .authError {
-            color: #ff6b6b;
-            font-size: 13px;
-            margin-top: -8px;
-            margin-bottom: 12px;
-            display: none;
-        }
+        .googleLogin, .divider { display:flex; align-items:center; justify-content:center; gap:10px }
+        .divider { margin:15px 0; font:bold 14px Arial }
+        .divider::before,.divider::after { content:''; flex:1; height:2px; background:#080808 }
+        .authForm { display:grid; gap:12px }
+        #authModal #authSubmit { background:#080808; color:white; margin-top:5px; font-size:18px }
+        #authModal #authSubmit:hover { background:#ffaacc; color:black }
+        #authModal .authClose:hover,.googleLogin:hover { background:#ffaacc }
+        .authError { display:none; color:#851515; font:bold 14px/1.4 Arial; overflow-wrap:anywhere }
+        .authToggle { margin-top:20px; font-size:15px }
+        #authModal .authToggle button { background:none; border:none; text-decoration:underline; text-underline-offset:3px }
+        #authModal :focus-visible { outline:3px solid #1652cb; outline-offset:2px }
     </style>
 </head>
 <body>
-    <div id="menuBar">
-        <button id="homeButton" disabled style="opacity: 0.5; cursor: default;">Home</button>
-        <div style="margin-left: auto; display: flex; align-items: center; gap: 15px;">
-            <div id="userSection" style="display: flex; align-items: center; gap: 12px;">
-                <span id="userEmail" style="color: #4ecdc4; font-size: 14px; display: none;"></span>
-                <button id="adminBtn" style="padding: 8px 18px; font-size: 14px; font-weight: 600; background: rgba(255, 215, 0, 0.15); color: #ffe08a; border: 1px solid rgba(255, 215, 0, 0.5); border-radius: 8px; cursor: pointer; display: none;">Admin</button>
-                <button id="myPageBtn" style="padding: 8px 18px; font-size: 14px; font-weight: 600; background: rgba(78, 205, 196, 0.15); color: #4ecdc4; border: 1px solid rgba(78, 205, 196, 0.5); border-radius: 8px; cursor: pointer; display: none;">Profile</button>
-                <button id="loginBtn" style="padding: 8px 20px; font-size: 14px; font-weight: 600; background: linear-gradient(135deg, #4ecdc4 0%, #44a8d8 100%); color: white; border: none; border-radius: 8px; cursor: pointer;">Login</button>
-                <button id="logoutBtn" style="padding: 8px 20px; font-size: 14px; font-weight: 600; background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; cursor: pointer; display: none;">Logout</button>
-            </div>
-        </div>
-    </div>
-    
-    <div id="pageTitle">PLAYPLAY</div>
-    <div id="subtitle">A Collection of Free Web-Based Games</div>
-
-    <div id="categoryMenu">
-        <button class="categoryBtn active" data-category="all">All Games</button>
-        <button class="categoryBtn" data-category="action">Action</button>
-        <button class="categoryBtn" data-category="strategy">Strategy</button>
-        <button class="categoryBtn" data-category="survival">Survival</button>
-    </div>
-
-    <div id="gamesContainer">
-        <!-- SMOT Game Card -->
-        <div class="gameCard" data-category="action survival" data-game-id="smot">
-            <div style="position: relative;" onclick="playGame('smot', '01 - So many of them/SMOTgame.html')">
-                <img src="01 - So many of them/img/SMOT-thumbnail.jpg" alt="So Many Of Them" class="gameThumbnail">
-                <div class="playCountBadge">👁️ <span class="playCount">0</span></div>
-            </div>
-            <div class="gameCardContent">
-                <h2>🔥 So Many Of Them</h2>
-                <p>Survive endless waves of enemies! Use your rope swing or blast weapons to defend yourself. How long can you last?</p>
-                <div class="gameTagsContainer">
-                    <span class="gameTag">Survival</span>
-                    <span class="gameTag">Action</span>
-                </div>
-                <button class="playButton" onclick="playGame('smot', '01 - So many of them/SMOTgame.html')">PLAY NOW</button>
-            </div>
-        </div>
-
-        <!-- Tower Defense Game Card -->
-        <div class="gameCard comingSoon" data-category="strategy action">
-            <div style="position: relative;">
-                <div style="width: 100%; height: 220px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%); display: flex; align-items: center; justify-content: center; position: relative; font-size: 80px;">🏰</div>
-                <div class="playCountBadge">👁️ <span class="playCount">0</span></div>
-            </div>
-            <div class="gameCardContent">
-                <h2>🏰 Tower Defense</h2>
-                <p>Defend your kingdom against waves of enemies! Place strategic towers and manage your gold wisely. Can you survive all 5 levels?</p>
-                <div class="gameTagsContainer">
-                    <span class="gameTag">Strategy</span>
-                    <span class="gameTag">Action</span>
-                </div>
-                <button class="playButton" disabled>COMING SOON</button>
-            </div>
-        </div>
-
-        <!-- Space Pong Game Card -->
-        <div class="gameCard" data-category="action" data-game-id="spacepong">
-            <div style="position: relative;" onclick="playGame('spacepong', '03 - Space Pong/spacepong.html')">
-                <img src="03 - Space Pong/img/thumbnail.png" alt="Space Pong" class="gameThumbnail">
-                <div class="playCountBadge">👁️ <span class="playCount">0</span></div>
-            </div>
-            <div class="gameCardContent">
-                <h2>🚀 Space Pong</h2>
-                <p>A futuristic take on the classic Pong! Battle your opponent in space with dynamic ball physics and power-ups. Can you dominate the cosmic arena?</p>
-                <div class="gameTagsContainer">
-                    <span class="gameTag">Action</span>
-                </div>
-                <button class="playButton" onclick="playGame('spacepong', '03 - Space Pong/spacepong.html')">PLAY NOW</button>
-            </div>
-        </div>
-
-        <!-- Gun Rider Game Card -->
-        <div class="gameCard" data-category="action" data-game-id="gunrider">
-            <div style="position: relative;" onclick="playGame('gunrider', '04 - Gun Rider/gunrider.html')">
-                <div style="width: 100%; height: 220px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%); display: flex; align-items: center; justify-content: center; position: relative;">
-                    <div style="text-align: center; color: rgba(78, 205, 196, 0.8); font-size: 60px;">🤠</div>
-                </div>
-                <div class="playCountBadge">👁️ <span class="playCount">0</span></div>
-            </div>
-            <div class="gameCardContent">
-                <h2>🤠 Gun Rider</h2>
-                <p>Ride through the desert on your horse! Shoot enemies and avoid obstacles in this wild western adventure. How far can you ride?</p>
-                <div class="gameTagsContainer">
-                    <span class="gameTag">Action</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Chess War Game Card -->
-        <div class="gameCard" data-category="strategy" data-game-id="chesswar">
-            <div style="position: relative;" onclick="playGame('chesswar', '05 - Chess War/chess-war.html')">
-                <div style="width: 100%; height: 220px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%); display: flex; align-items: center; justify-content: center; position: relative;">
-                    <div style="text-align: center; color: rgba(78, 205, 196, 0.8); font-size: 60px;">♟️</div>
-                </div>
-                <div class="playCountBadge">👁️ <span class="playCount">0</span></div>
-            </div>
-            <div class="gameCardContent">
-                <h2>♟️ Chess War</h2>
-                <p>Challenge yourself in the ultimate strategic game! Play chess against intelligent opponents or compete in exciting chess battles. Master the board and become a chess champion!</p>
-                <div class="gameTagsContainer">
-                    <span class="gameTag">Strategy</span>
-                </div>
-                <button class="playButton" onclick="playGame('chesswar', '05 - Chess War/chess-war.html')">PLAY NOW</button>
-            </div>
-        </div>
-
-        <!-- Coming Soon Games -->
-        <div class="gameCard comingSoon" data-category="all">
-            <div style="width: 100%; height: 220px; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%); display: flex; align-items: center; justify-content: center; position: relative;">
-                <div style="text-align: center; color: rgba(255, 255, 255, 0.5); font-size: 60px;">🎮</div>
-            </div>
-            <div class="gameCardContent">
-                <h2>Coming Soon</h2>
-                <p>More exciting games are in development! Stay tuned for more free games coming to this collection.</p>
-                <div class="gameTagsContainer">
-                    <span class="gameTag">TBD</span>
-                </div>
-                <button class="playButton" disabled>COMING SOON</button>
-            </div>
-        </div>
-    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="ink" color-interpolation-filters="sRGB">
+            <feComponentTransfer><feFuncA type="linear" slope="4" intercept="-2"/></feComponentTransfer>
+        </filter>
+    </svg>
+    <header>
+        <h1>playplay</h1>
+        <nav id="userSection">
+            <span id="userEmail" style="display:none"></span>
+            <button id="adminBtn" style="display:none">Admin</button>
+            <button id="myPageBtn" style="display:none">Profile</button>
+            <button id="loginBtn">Log in</button>
+            <button id="logoutBtn" style="display:none">Log out</button>
+        </nav>
+    </header>
+    <main>
+        <a href="01 - So many of them/SMOTgame.html" data-game="smot" style="--paper:#ff5049; --pos:0% 0%">
+            <strong>So many<br>of them</strong><i></i>
+            <span>playplay</span><b>01</b>
+        </a>
+        <a href="04 - Gun Rider/gunrider.html" data-game="gunrider" style="--paper:#fff">
+            <strong>Gun<br>rider</strong><i></i>
+            <span>playplay</span><b>04</b>
+        </a>
+        <a href="03 - Space Pong/spacepong.html" data-game="spacepong" style="--paper:#55b6ff">
+            <strong>Space<br>pong</strong><i></i>
+            <span>playplay</span><b>03</b>
+        </a>
+        <button disabled style="--paper:#ffed37; --pos:50% 0%">
+            <strong>Tower<br>defense</strong><i></i>
+            <span>playplay</span><b>02 / SOON</b>
+        </button>
+        <a href="05 - Chess War/chess-war.html" data-game="chesswar" style="--paper:#c5c3c1; --pos:50% 100%">
+            <strong>Chess<br>war</strong><i></i>
+            <span>playplay</span><b>05</b>
+        </a>
+        <button id="random" style="--paper:#ffaacc; --pos:100% 100%">
+            <strong>Surprise<br>me!</strong><i></i>
+            <span>playplay</span><b>??</b>
+        </button>
+    </main>
 
     <!-- Auth Modal -->
-    <div id="authModal">
-        <div class="authContainer" style="position: relative;">
-            <button class="authClose" onclick="closeAuthModal()">×</button>
-            <h2 id="authTitle">Login</h2>
-            <button onclick="handleGoogleSignIn()" style="width: 100%; padding: 12px; margin-bottom: 20px; background: white; color: #444; border: 2px solid rgba(78, 205, 196, 0.3); border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s ease;">
+    <dialog id="authModal" aria-labelledby="authTitle">
+            <button class="authClose" aria-label="Close" onclick="closeAuthModal()">×</button>
+            <h2 id="authTitle">Log in</h2>
+            <button class="googleLogin" onclick="handleGoogleSignIn()">
                 <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 0 0 2.38-5.88c0-.57-.05-.66-.15-1.18z"></path><path fill="#34A853" d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 0 1-7.18-2.54H1.83v2.07A8 8 0 0 0 8.98 17z"></path><path fill="#FBBC05" d="M4.5 10.52a4.8 4.8 0 0 1 0-3.04V5.41H1.83a8 8 0 0 0 0 7.18l2.67-2.07z"></path><path fill="#EA4335" d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 0 0 1.83 5.4L4.5 7.49a4.77 4.77 0 0 1 4.48-3.3z"></path></svg>
                 Sign in with Google
             </button>
-            <div style="text-align: center; color: rgba(255, 255, 255, 0.5); margin-bottom: 20px; font-size: 14px;">or</div>
+            <div class="divider">or</div>
             <form class="authForm" onsubmit="handleAuth(event)">
-                <input type="email" id="authEmail" placeholder="Email" required>
-                <input type="password" id="authPassword" placeholder="Password" required>
-                <div class="authError" id="authError"></div>
-                <button type="submit" id="authSubmit">Login</button>
+                <input type="email" id="authEmail" aria-label="Email" autocomplete="email" placeholder="Email" required>
+                <input type="password" id="authPassword" aria-label="Password" autocomplete="current-password" placeholder="Password" required>
+                <div class="authError" id="authError" role="alert"></div>
+                <button type="submit" id="authSubmit">Log in</button>
             </form>
             <div class="authToggle">
-                <span id="authToggleText">Don't have an account? <a onclick="toggleAuthMode()">Sign up</a></span>
+                <span id="authToggleText">Don't have an account? <button onclick="toggleAuthMode()">Sign up</button></span>
             </div>
-        </div>
-    </div>
+    </dialog>
 
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
@@ -684,29 +218,36 @@
         }
 
 
+        document.getElementById('authModal').addEventListener('close', () => {
+            document.getElementById('authError').style.display = 'none';
+            document.querySelector('.authForm').reset();
+            if (!isLoginMode) toggleAuthMode();
+        });
+
         function openAuthModal() {
-            document.getElementById('authModal').classList.add('active');
+            document.getElementById('authModal').showModal();
         }
 
         function closeAuthModal() {
-            document.getElementById('authModal').classList.remove('active');
+            document.getElementById('authModal').close();
             document.getElementById('authError').style.display = 'none';
         }
 
         function toggleAuthMode() {
             isLoginMode = !isLoginMode;
+            document.getElementById('authPassword').autocomplete = isLoginMode ? 'current-password' : 'new-password';
             const title = document.getElementById('authTitle');
             const submitBtn = document.getElementById('authSubmit');
             const toggleText = document.getElementById('authToggleText');
             
             if (isLoginMode) {
-                title.textContent = 'Login';
-                submitBtn.textContent = 'Login';
-                toggleText.innerHTML = "Don't have an account? <a onclick='toggleAuthMode()'>Sign up</a>";
+                title.textContent = 'Log in';
+                submitBtn.textContent = 'Log in';
+                toggleText.innerHTML = "Don't have an account? <button onclick='toggleAuthMode()'>Sign up</button>";
             } else {
-                title.textContent = 'Sign Up';
-                submitBtn.textContent = 'Sign Up';
-                toggleText.innerHTML = "Already have an account? <a onclick='toggleAuthMode()'>Login</a>";
+                title.textContent = 'Sign up';
+                submitBtn.textContent = 'Sign up';
+                toggleText.innerHTML = "Already have an account? <button onclick='toggleAuthMode()'>Log in</button>";
             }
             document.getElementById('authError').style.display = 'none';
         }
@@ -880,32 +421,6 @@
                 return auth.currentUser !== null;
             }
         };
-        // Load play counts on page load
-        async function loadPlayCounts() {
-            const cards = document.querySelectorAll('.gameCard[data-category]');
-            const gameIds = Array.from(cards)
-                .map(card => card.dataset.gameId)
-                .filter(Boolean);
-
-            if (!db || gameIds.length === 0) {
-                return;
-            }
-
-            const uniqueGameIds = [...new Set(gameIds)];
-
-            await Promise.all(uniqueGameIds.map(async gameId => {
-                try {
-                    const docRef = db.collection(playsCollectionName).doc(gameId);
-                    const docSnap = await docRef.get();
-                    const count = docSnap.exists ? (docSnap.data().count || 0) : 0;
-                    document.querySelectorAll(`.gameCard[data-game-id="${gameId}"] .playCount`)
-                        .forEach(el => { el.textContent = count; });
-                } catch (error) {
-                    console.warn(`Failed to load play count for ${gameId}`, error);
-                }
-            }));
-        }
-
         // Record game play
         function recordGamePlay(gameId) {
             if (!db || !gameId) {
@@ -932,31 +447,16 @@
             setTimeout(navigate, 600);
         }
 
-        // Category filter
-        document.querySelectorAll('.categoryBtn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.categoryBtn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-
-                const selectedCategory = this.dataset.category;
-                const cards = document.querySelectorAll('.gameCard[data-category]');
-
-                cards.forEach(card => {
-                    const cardCategories = card.dataset.category.split(' ');
-                    if (selectedCategory === 'all' || cardCategories.includes(selectedCategory)) {
-                        card.style.display = '';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
+        const games = document.querySelectorAll('main a[data-game]');
+        games.forEach(link => link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            playGame(link.dataset.game, link.href);
+        }));
+        document.getElementById('random').addEventListener('click', () => {
+            games[Math.floor(Math.random() * games.length)].click();
         });
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            initFirebase();
-            loadPlayCounts();
-        });
+        document.addEventListener('DOMContentLoaded', initFirebase);
     </script>
 </body>
 </html>
