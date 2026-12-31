@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700">
+<defs>
+<linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#09203c"/><stop offset=".5" stop-color="#080c21"/><stop offset="1" stop-color="#260d2c"/></linearGradient>
+<radialGradient id="planet" cx=".32" cy=".25" r=".8"><stop stop-color="#0b1130"/><stop offset=".8" stop-color="#181539"/><stop offset=".97" stop-color="#493681"/><stop offset="1" stop-color="#b290ff"/></radialGradient>
+<radialGradient id="halo"><stop stop-color="#7954ee" stop-opacity=".5"/><stop offset="1" stop-color="#5930f9" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="700" fill="url(#sky)"/>
+<g transform="translate(765 100) rotate(-22)" opacity=".65">
+<circle r="340" fill="url(#halo)"/>
+<ellipse rx="263" ry="40" fill="none" stroke="#6349aa" stroke-width="11"/>
+<circle r="135" fill="url(#planet)"/>
+<g fill="none" stroke="#8468ce">
+<path d="M-263 0a263 40 0 0 0 526 0" stroke-width="11"/>
+<path d="M-288 0a288 53 0 0 0 576 0" stroke-width="2"/>
+<path d="M-253 0a253 36 0 0 0 506 0" stroke="#b595ff"/>
+</g></g>
+<circle cx="110" cy="1035" r="455" fill="#061429" stroke="#1b5675" stroke-width="5"/>
+<circle cx="110" cy="1035" r="465" fill="none" stroke="#246483"/>
+<g stroke="#abbcff" opacity=".18" fill="none">
+<circle cx="500" cy="350" r="108"/><circle cx="500" cy="350" r="99" stroke-dasharray="3 8"/>
+<path d="M500 0V700" stroke-dasharray="9 13" stroke-width="3"/>
+</g></svg>
