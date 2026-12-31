@@ -1,0 +1,168 @@
+/* All measurements follow the battlefield width, including the hit targets. */
+#battleHud, #controls {
+    --rim:#291926;
+    --steel:linear-gradient(#e2eeef 0%,#8da2b1 18%,#576880 48%,#38425b 53%,#768294 100%);
+    --wood:repeating-linear-gradient(177deg,#ffb15a14 0 .23cqw,transparent .25cqw .58cqw),
+           repeating-radial-gradient(ellipse 18cqw 1.6cqw at 17% 80%,#622d2200 0 17%,#622d2245 19% 21%,transparent 23% 32%),
+           linear-gradient(#b76533,#87432a 46%,#532634 47%,#ac5b31 51%,#713226);
+}
+#battleHud {
+    position:absolute; inset:auto 0 0; z-index:6; height:9.4cqw;
+    padding:.65cqw 1.55cqw .6cqw; display:grid; align-items:center;
+    grid-template-columns:8% 20% 1fr 10% 10%; gap:1.05cqw;
+    color:#fff8df; font:900 1.2cqw/1 Arial,sans-serif;
+    border-top:.32cqw solid var(--rim);
+    box-shadow:inset 0 .23cqw #ffcc70,inset 0 -.4cqw #441d23;
+    background:var(--wood); user-select:none;
+}
+#battleHud[hidden],#battleHud [hidden] {display:none}
+#battleHud::before,#battleHud::after {
+    content:""; position:absolute; top:0; bottom:0; width:1.1cqw;
+    background:radial-gradient(circle at 50% 14%,#d3dfe6 .15cqw,#404058 .18cqw .32cqw,transparent .35cqw),
+               radial-gradient(circle at 50% 83%,#d3dfe6 .15cqw,#404058 .18cqw .32cqw,transparent .35cqw),var(--steel);
+    box-shadow:0 0 0 .16cqw var(--rim);
+}
+#battleHud::before {left:0}
+#battleHud::after {right:0}
+#battleHud button {color:inherit; font:inherit; cursor:pointer; padding:0}
+#battleHud button:disabled {cursor:default}
+#battleHud button:focus-visible {outline:.22cqw solid white;outline-offset:.15cqw}
+#battleHud button:not(:disabled):hover {filter:brightness(1.18);transform:translateY(-.12cqw)}
+.pilot {display:grid; justify-items:center; gap:.16cqw; min-width:0; text-shadow:0 .15cqw var(--rim)}
+.portrait {
+    width:5.25cqw; aspect-ratio:1; overflow:hidden; border-radius:50%;
+    background:radial-gradient(#fff7a4,#ffa337); border:.28cqw solid #eab35d;
+    box-shadow:0 0 0 .24cqw var(--rim),0 .36cqw var(--rim); margin-top:-1.15cqw;
+}
+.portrait img {width:220%; transform:translate(-26%,-7%) scaleX(-1)}
+.pilot strong {max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-style:italic; margin-top:.18cqw}
+#battleHud #passButton {font-size:1cqw; border:.14cqw solid #d5b48a; padding:.18cqw .43cqw; border-radius:.36cqw; background:#412331}
+#passButton:disabled {opacity:.65}
+.vitals {display:grid; gap:.52cqw}
+.gauge {display:flex; align-items:center; position:relative; height:2.95cqw}
+.gauge svg {
+    position:absolute; left:0; height:3.45cqw; width:3.45cqw; z-index:1;
+    border-radius:50%; background:var(--steel); border:.21cqw solid var(--rim);
+    stroke:var(--rim);stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;
+    box-shadow:0 .18cqw var(--rim), inset 0 .14cqw #ffffffa8;
+}
+.track,.energyTrack,.powerTrack {overflow:hidden; background:#21192d; position:relative}
+.track {
+    width:calc(100% - 3.1cqw); margin-left:3.1cqw; height:2.45cqw;
+    border:.22cqw solid var(--rim); border-radius:.62cqw;
+    box-shadow:0 .14cqw #ffce8980,0 -.1cqw #441d23;
+}
+.track i,.energyTrack i {height:100%; display:block}
+.track i {background:linear-gradient(#ffb996 0 12%,#ff5961 15% 48%,#e6374f 49% 78%,#af243e 80%)}
+.fuel .track i {background:linear-gradient(#fff4ab 0 12%,#ffcf4e 15% 48%,#ff992c 49% 78%,#d97016 80%)}
+.track::after {content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#39172a42 9% 10%)}
+.track strong {position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:white;font:1000 italic 1.36cqw Arial;paint-order:stroke fill;-webkit-text-stroke:.27cqw var(--rim)}
+.powerDeck,.ammo {
+    border:.24cqw solid var(--rim);border-radius:1cqw;
+    background:var(--steel); box-shadow:inset 0 .15cqw #effaff,0 .28cqw var(--rim);
+}
+.powerDeck {
+    --level:0%; height:7.55cqw; position:relative; padding:.23cqw 1.45cqw;
+    background:linear-gradient(#36435b,#202033) padding-box,var(--steel) border-box;
+    border:.42cqw solid transparent; box-shadow:0 0 0 .21cqw var(--rim),0 .35cqw var(--rim);
+}
+.powerHead {display:flex; align-items:center; height:2.4cqw; justify-content:space-between; font-style:italic; text-shadow:0 .15cqw #150f21}
+.powerHead strong {display:flex; align-items:center; gap:.36cqw; letter-spacing:.05em}
+.powerHead svg {height:1.6cqw}
+#powerValue {position:absolute;left:50%;transform:translateX(-50%);font:1000 italic 2.32cqw/.95 Arial;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.spaceKey {border:.12cqw solid #919eb7; border-bottom-width:.25cqw; padding:.12cqw .48cqw; border-radius:.36cqw; font:900 1cqw Arial; color:#e8efff}
+.powerTrack {
+    height:2.55cqw; border-radius:.48cqw; border:.19cqw solid #100d22; margin-top:.16cqw;
+    background:linear-gradient(90deg,#194445,#505033 55%,#61323d);
+    box-shadow:0 .1cqw #a8bad18a,inset 0 .35cqw #15122c55;
+}
+.powerFill {
+    height:100%;clip-path:inset(0 calc(100% - var(--level)) 0 0);
+    background:linear-gradient(#fff9 0 10%,transparent 14% 48%,#0001 49% 78%,#0003 80%),
+        repeating-linear-gradient(115deg,transparent 0 .9cqw,#fff3 .91cqw 1.4cqw),
+        linear-gradient(90deg,#24e8b1,#acfa4b 30%,#ffeb3b 55%,#ff9321 76%,#ff3556 97%);
+}
+.powerTrack::after {content:""; position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,transparent 0 calc(25% - .21cqw),#110c24b0 calc(25% - .21cqw) 25%),
+               repeating-linear-gradient(90deg,transparent 0 calc(5% - .13cqw),#fff9 calc(5% - .13cqw) 5%) bottom/100% 28% no-repeat}
+.needle {position:absolute;top:0;bottom:0;left:var(--level);width:.35cqw;transform:translateX(-50%);background:white;box-shadow:0 0 .65cqw white;z-index:1}
+.scale {position:relative;margin-top:.22cqw;font-size:1.05cqw;color:#cfdaeb}
+.scale b {position:absolute;transform:translateX(-50%)}
+.scale b:nth-child(2) {left:25%}
+.scale b:nth-child(3) {left:50%}
+.scale b:nth-child(4) {left:75%}
+.scale b:last-child {left:100%}
+.charging #powerValue {color:#ffdf56}
+.charging .powerTrack {box-shadow:0 0 .65cqw #ffd8378c}
+#battleHud .ammo {
+    height:7.9cqw; position:relative; margin-top:-.36cqw; display:grid;place-items:center;
+    background:radial-gradient(ellipse at 60% 40%,#604765,#2d233b 77%) padding-box,var(--steel) border-box;
+    border:.42cqw solid transparent; box-shadow:0 0 0 .22cqw var(--rim),0 .48cqw var(--rim);
+}
+.ammo kbd {
+    position:absolute;left:-.66cqw;top:-.76cqw;z-index:1;
+    color:var(--rim);background:#ffedc5;border:.2cqw solid var(--rim);border-radius:.5cqw;
+    width:2.45cqw;line-height:2cqw;font:1000 1.62cqw/2cqw Arial;box-shadow:0 .17cqw var(--rim)
+}
+.ammo img {position:absolute;width:72%;height:52%;object-fit:contain;top:9%;left:18%; filter:drop-shadow(0 .2cqw .08cqw #160a23)}
+#stickySlot img {transform:rotate(-15deg)}
+.ammo strong {position:absolute;bottom:13%;font:900 italic 1.31cqw Arial;text-shadow:0 .15cqw var(--rim)}
+.energyTrack {position:absolute;bottom:2%;width:91%;height:.64cqw;border-radius:.3cqw;box-shadow:0 0 0 .1cqw #9a7aab}
+.energyTrack i {background:linear-gradient(#fff8ba,#ffc232)}
+#battleHud .ammo.charged {--steel:linear-gradient(#fffebc,#ff9e21);box-shadow:0 0 1cqw #ffe23e,0 .36cqw #311927}
+#battleHud .ammo[aria-pressed="true"] {background:radial-gradient(#286972,#12334a) padding-box,linear-gradient(#baffea,#35f5c6) border-box}
+.ammo[aria-pressed="true"] kbd {background:#5bffcc}
+.ammo[aria-pressed="true"] strong {color:#80ffde}
+
+/* Upper instrument panel */
+#controls {
+    position:absolute; z-index:5; top:-.4cqw; left:50%; transform:translateX(-50%);
+    display:grid; grid-template-columns:11.3cqw 15.2cqw 10.5cqw; gap:.7cqw;
+    padding:.95cqw 1.5cqw .6cqw; border:.25cqw solid var(--rim); border-radius:0 0 1.4cqw 1.4cqw;
+    background:var(--wood); box-shadow:inset 0 -.2cqw #ffbc6259,0 .3cqw #371d29,0 .56cqw #331c3333;
+    font:1000 italic 1.82cqw/1 Arial,sans-serif; font-variant-numeric:tabular-nums;
+    color:#fff5dc; text-shadow:0 .16cqw #100d22; user-select:none;
+}
+#controls::before,#controls::after {
+    content:""; position:absolute; top:45%; width:.68cqw; height:.68cqw; border:.13cqw solid var(--rim);
+    border-radius:50%; background:linear-gradient(135deg,#e2e9ef,#8092aa 40%,#2b2839 42% 55%,#a7b2c0 57%,#66768e);
+    box-shadow:0 .13cqw #321d29;
+}
+#controls::before {left:.29cqw}
+#controls::after {right:.29cqw}
+#controls > div {
+    display:flex; align-items:center; justify-content:center; gap:.65cqw; height:3.55cqw;
+    border:.24cqw solid transparent; border-radius:.78cqw;
+    background:linear-gradient(#344359,#211c32) padding-box,var(--steel) border-box;
+    box-shadow:0 0 0 .15cqw var(--rim),inset 0 .19cqw #13102485;
+}
+.turnDot {
+    display:grid;place-items:center; width:3.25cqw; height:2.18cqw;
+    border-radius:.47cqw; border:.13cqw solid #120d25;
+    background:linear-gradient(#99ffea,#39d5b3); color:#201930;
+    text-shadow:0 .09cqw #ffffff80; font-size:1.23cqw;
+    box-shadow:inset 0 .15cqw #fff9,inset 0 -.23cqw #13353f40;
+}
+.turnDot.p2 {background:linear-gradient(#ffad9c,#ff6075)}
+.turnTimer {width:5.1cqw;text-align:center}
+.turnTimer.urgent {color:#ff7869;text-shadow:0 0 .62cqw #ff532f85}
+#controls .windIndicator {color:#76f8e0;gap:.42cqw}
+.breeze {width:2.25cqw}
+.windIcon {font-size:1.14cqw;letter-spacing:.04em}
+#windArrow {display:grid;place-items:center;width:3.5cqw;color:#ffdc58}
+#windArrow svg {width:100%}
+#windArrow[data-direction="left"] svg {transform:scaleX(-1)}
+#windArrow[data-direction="calm"] svg {display:none}
+#windArrow[data-direction="calm"]::after {content:"";height:.35cqw;width:1.8cqw;background:#a1b1c3;border-radius:1cqw}
+#windValue {width:2.2cqw;text-align:center;color:#fff5dc}
+.matchClockBox svg {width:2.4cqw}
+#matchClock {color:#ffda75}
+#gameContainer .soloControlsHint:not([hidden]) {
+    top:5.75cqw; font-size:clamp(10px,1.08cqw,14px); gap:.6cqw 1.2cqw;
+    padding:.42cqw 1.1cqw; border:.15cqw solid #8fa1b5; background:#27243bee;
+    color:#fff6df; border-radius:.75cqw; box-shadow:0 .2cqw #261729;
+}
+@media(max-width:760px) {
+    #controls {transform:translateX(-50%) scale(1.38);transform-origin:top}
+    #gameContainer .soloControlsHint:not([hidden]) {top:8cqw}
+}

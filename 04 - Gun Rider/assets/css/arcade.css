@@ -1,0 +1,234 @@
+:root {
+    --ink:#0c0b10;
+    --paper:#fff9ec;
+    --sun:#ffdf35;
+    --mint:#61edc1;
+    --pink:#ff91bf;
+    --heavy:'Arial Black',Arial,sans-serif;
+    --stage:min(1200px,94vw,calc((100dvh - 138px)*12/7));
+}
+body { background:#09090b; color:white; justify-content:center; min-height:100dvh; }
+body::before { display:none }
+#menuBar, .keyStrip, #gameContainer { width:var(--stage); }
+#menuBar {
+    height:74px; padding:0; background:none; backdrop-filter:none; border:0;
+    box-shadow:none; justify-content:space-between;
+}
+#menuBar a {
+    color:white; text-decoration:none; font:1000 36px/.95 var(--heavy);
+    letter-spacing:-.075em; transform:rotate(-5deg); -webkit-text-stroke:.035em;
+}
+#mainTitleAuthButton {
+    width:auto; height:auto; white-space:nowrap; font:bold 15px Arial; border:none; border-radius:30px; color:var(--ink);
+    padding:10px 21px; cursor:pointer; background:white;
+}
+#mainTitleAuthButton:hover { background:var(--sun) }
+#gameContainer {
+    height:auto; aspect-ratio:12/7; margin:0; border:none; border-radius:22px;
+    box-shadow:none; background:var(--ink); container-type:inline-size;
+}
+#gameContainer:has(#startScreen:not([style*="display: none"])) #controls,
+#gameContainer:has(#gameOverScreen[style*="display: flex"]) #controls { display:none }
+#startScreen .startContent { max-width:none; max-height:none; padding:0; border-radius:0 }
+#startScreen .poster.active {
+    display:flex; align-items:center; position:absolute; inset:0;
+    background:white; color:var(--ink); text-align:left; isolation:isolate;
+}
+.posterCopy { margin-left:6.5%; width:37%; position:relative; z-index:2 }
+
+#startScreen .poster .wordmark {
+    background:none; color:var(--ink); -webkit-text-fill-color:currentColor;
+    text-shadow:none; font:1000 12cqw/.815 var(--heavy); letter-spacing:-.068em;
+    -webkit-text-stroke:.036em; transform:skew(-8deg) rotate(-4deg);
+    margin:0 0 4cqw -.5cqw; text-align:left;
+}
+.riderArt { position:absolute; width:58%; aspect-ratio:1; right:0; top:50%; transform:translateY(-50%) }
+.riderArt img { position:absolute; width:85%; left:10%; top:7%; filter:url(#paper-cut) }
+.riderArt i { position:absolute; font:5cqw/1 Arial; top:7%; left:18% }
+.riderArt i:nth-of-type(2) { top:82%; left:82%; font-size:6cqw }
+.riderArt i:last-child { top:79%; left:91%; font-size:2.6cqw }
+.playModes { display:grid; gap:1.15cqw; width:88% }
+#startScreen .playModes button, #startScreen .soloSetupActions button, #gameOverScreen .gameOverActions button {
+    background:white; color:var(--ink); cursor:pointer; padding:1.12cqw 1.9cqw;
+    border:.27cqw solid var(--ink); border-radius:5cqw; box-shadow:0 .43cqw var(--ink);
+    font:900 2cqw/1.15 var(--heavy); letter-spacing:-.05em; text-transform:none;
+    transition:transform .15s; margin:0; min-width:0;
+}
+#startScreen .playModes button { display:flex; justify-content:space-between; align-items:center; width:100% }
+
+#startScreen .playModes #soloModeButton, #startScreen .soloSetupActions .soloStartButton,
+#gameOverScreen .gameOverActions #playAgainButton { background:var(--mint) }
+#gameContainer :is(.playModes,.soloSetupActions,.gameOverActions) button:hover { transform:translateY(-.25cqw) rotate(-1deg); filter:none }
+#gameContainer :is(.playModes,.soloSetupActions,.gameOverActions) button:active { transform:translateY(.3cqw) }
+.keyStrip { display:flex; align-items:center; justify-content:center; gap:2.5vw; height:64px; font:bold clamp(11px,1vw,14px) Arial; color:#ceccd3 }
+.keyStrip span { display:flex; align-items:center; gap:4px }
+.keyStrip kbd { border:1px solid #635f69; border-bottom-width:3px; border-radius:6px; min-width:25px; padding:4px 6px; text-align:center; color:white; font:bold 13px/1 Arial }
+.keyStrip kbd:last-of-type { margin-right:4px }
+#startScreen .soloSetupFrame.active {
+    background:var(--paper); padding:3.3cqw 5cqw; color:var(--ink); gap:2cqw; text-align:left;
+}
+#startScreen .soloSetupHeader h1, #gameOverScreen #winnerText {
+    color:var(--ink); -webkit-text-fill-color:currentColor; background:none;
+    font:1000 5.2cqw/1 var(--heavy); letter-spacing:-.07em; text-transform:uppercase;
+    text-shadow:none; text-align:left; margin:0; -webkit-text-stroke:.03em;
+}
+.soloSetupHeader { position:relative }
+#startScreen .soloSetupHeader p:last-child { position:absolute; right:0; bottom:.4cqw }
+#startScreen .soloSetupFrame p { color:var(--ink); font-size:1.35cqw; margin:0 }
+#startScreen .soloSetupFrame .soloSetupLabel { font:900 1.2cqw/1.6 'Courier New',monospace; letter-spacing:.1em }
+#startScreen .soloSetupCards { grid-template-columns:1fr 1.35fr; gap:2cqw }
+.soloSetupCard { border:.26cqw solid; border-radius:2cqw; background:white; box-shadow:0 .44cqw var(--ink) }
+#startScreen .soloSetupCard img { height:19cqw; border-bottom:.26cqw solid var(--ink); background:var(--sun); padding:1cqw }
+#startScreen .soloSetupCard .soloMapArt { padding:0; object-fit:cover; background:var(--pink) }
+.soloSetupCardCopy { padding:1.3cqw 1.8cqw 1.65cqw }
+#startScreen .soloSetupCardCopy h2 { color:var(--ink); font:900 3cqw/1.12 var(--heavy); letter-spacing:-.06em; margin:0 0 .4cqw }
+#startScreen .soloSetupActions { justify-content:space-between; gap:1cqw }
+#startScreen .soloSetupActions button { padding-inline:3cqw }
+#gameOverScreen { background:#100d19a8; backdrop-filter:blur(5px) }
+#gameOverScreen .gameOverContent { padding:4cqw; background:var(--paper); border:.35cqw solid var(--ink); box-shadow:0 .7cqw var(--ink); border-radius:3cqw }
+#gameOverScreen #winnerText { text-align:center; margin-bottom:3cqw }
+@media (max-width:760px) {
+    :root { --stage:96vw }
+    #menuBar { height:56px }
+    #menuBar a { font-size:26px }
+    #mainTitleAuthButton { padding:7px 16px; font-size:13px }
+    .keyStrip { gap:10px; flex-wrap:wrap; padding:12px; height:auto }
+    .keyStrip kbd { min-width:17px; font-size:10px; padding:3px }
+    #gameContainer { border-radius:12px }
+}
+@media (max-width:760px) and (orientation:landscape) {
+    :root { --stage:min(96vw,calc((100dvh - 60px)*12/7)) }
+    .keyStrip { display:none }
+}
+@media (max-width:640px) and (orientation:portrait) {
+    #gameContainer:has(.poster.active, .soloSetupFrame.active):has(#startScreen:not([style*="display: none"])) {
+        aspect-ratio:3/4;
+    }
+    #startScreen .poster.active { align-items:flex-end; padding:6cqw }
+    .posterCopy { margin:0; width:100% }
+
+    #startScreen .poster .wordmark { font-size:15cqw; margin:0 0 6cqw }
+    .riderArt { width:80%; top:31%; right:-2% }
+    .playModes { width:100%; gap:2.5cqw }
+    #startScreen .playModes button, #startScreen .soloSetupActions button {
+        font-size:4.6cqw; padding:2.3cqw 5cqw; border-width:.6cqw; box-shadow:0 .8cqw var(--ink); border-radius:10cqw;
+    }
+
+    #startScreen .soloSetupFrame.active { padding:5cqw; gap:4cqw }
+    #startScreen .soloSetupCards { grid-template-columns:1fr; gap:3cqw }
+    #startScreen .soloSetupFrame p { font-size:2.55cqw }
+    #startScreen .soloSetupFrame .soloSetupLabel { font-size:2.5cqw }
+    #startScreen .soloSetupHeader h1 { font-size:7cqw }
+    #startScreen .soloSetupCardCopy h2 { font-size:5cqw }
+    #startScreen .soloSetupCard img { height:25cqw }
+    .soloSetupCardCopy { padding:2cqw 3cqw }
+}
+#soloSetupTitle:focus { outline:none }
+#startScreen .soloSetupActions .soloStartButton { border-color:var(--ink) }
+#startScreen .soloSetupHeader h1 { -webkit-text-stroke:0 }
+#startScreen .soloSetupCard .soloCharacterArt { background:#ffd4e5 }
+.riderArt::before {
+    content:""; position:absolute; z-index:1; inset:0;
+    background:radial-gradient(circle at 39.3% 72%, white 6.8%, transparent 7%),
+               radial-gradient(circle at 62.5% 77%, white 6.8%, transparent 7%),
+               radial-gradient(circle at 87.4% 68.2%, white 6.2%, transparent 6.4%);
+}
+.riderArt img, .riderArt i { z-index:2 }
+
+
+/* Candy island title screen */
+body {
+    background:radial-gradient(ellipse at 50% 44%,#473261,transparent 73%),
+               repeating-linear-gradient(130deg,#211734 0 9px,#241a38 9px 18px);
+}
+#gameContainer { box-shadow:0 0 0 4px #120d26,0 7px 0 4px #100b21 }
+#menuBar a { text-shadow:0 4px #100922 }
+#menuBar #mainTitleAuthButton { background:#473361; border:2px solid #8166a1; color:#fff3dd; box-shadow:0 3px #110c22 }
+#menuBar #mainTitleAuthButton:hover { background:#684b8c }
+.keyStrip { color:#fff0d4 }
+.keyStrip kbd { background:#392953; border-color:#786491 }
+#startScreen .poster.active, #startScreen .soloSetupFrame.active {
+    background:
+        url('../../map/map1-banhkeo/cloud.png') center bottom / 110% 12% no-repeat,
+        url('../../map/map1-banhkeo/island-main.png') 67% 100% / 153% 28% no-repeat,
+        url('../../map/map1-banhkeo/BG-banhkeo.png') center / cover no-repeat,#89e9eb;
+    isolation:isolate;
+}
+.poster::before,.soloSetupFrame::before {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+    background:repeating-conic-gradient(from 10deg at 71% 50%,#fff7ae63 0deg 7deg,transparent 7deg 16deg);
+    mask-image:radial-gradient(ellipse at 71% 50%,#000 0%,#0009 42%,transparent 81%);
+}
+.poster::after, .soloSetupFrame::after {
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+    background:radial-gradient(#52234738 18%,transparent 21%) 0 0 / 5px 5px;
+    mask-image:linear-gradient(125deg,#000,transparent 47%,#0008);
+    mix-blend-mode:multiply;
+}
+.riderArt { width:57%; right:0; top:48%; transform:translateY(-50%) rotate(5deg) }
+.riderArt .helmet { position:absolute; inset:0; background:white; clip-path:ellipse(19% 18% at 56% 39%) }
+.riderArt::before {
+    background:radial-gradient(circle at 84% 81.5%,white 2.9%,transparent 3.1%), radial-gradient(circle at 52% 74%,white 7.6%,transparent 7.8%),
+               radial-gradient(circle at 39% 72%,white 7%,transparent 7.2%),
+               radial-gradient(circle at 62.5% 77%,white 7%,transparent 7.2%),
+               radial-gradient(circle at 87% 68%,white 6%,transparent 6.3%);
+}
+.riderArt i { color:#fff6aa; text-shadow:0 .3cqw #a55732; -webkit-text-stroke:.15cqw #442344 }
+.posterCopy { margin-left:6%; width:40% }
+#startScreen .poster .wordmark {
+    transform:rotate(-8deg) skew(-7deg); margin:0 0 5.9cqw 0;
+    letter-spacing:-.055em; line-height:.86; font-size:11.7cqw;
+    filter:drop-shadow(0 .55cqw #321934) drop-shadow(0 .25cqw #321934);
+}
+#startScreen .wordmark span {
+    width:max-content; display:block; position:relative; color:#ffed6e;
+    -webkit-text-stroke:1.18cqw #321934; paint-order:stroke fill;
+    text-shadow:0 .45cqw #ff9b28,0 .85cqw #ee5b32,0 1.15cqw #321934;
+}
+#startScreen .wordmark span:first-child { margin-left:3cqw; font-size:1.15em; color:#fff7d1 }
+.playModes { width:89%; gap:1.7cqw; margin-left:1cqw }
+#startScreen .playModes button, #startScreen .soloSetupActions button, #gameOverScreen .gameOverActions button {
+    --shine:#9ffaff; --base:#49cbe8; --edge:#3373bf;
+    border:.35cqw solid #321934; border-radius:1.6cqw; color:#321934;
+    background:linear-gradient(175deg,var(--shine),var(--base) 76%);
+    box-shadow:inset 0 .35cqw #ffffff9c,inset 0 -.48cqw #0001,0 .55cqw var(--edge),0 .91cqw #321934,0 1.2cqw #32193435;
+    text-shadow:0 .16cqw #ffffff85;
+    font:1000 italic 2.25cqw/1 var(--heavy); text-transform:uppercase;
+    letter-spacing:-.045em; padding:1.15cqw 1.4cqw;
+}
+#startScreen .playModes #soloModeButton,#startScreen .soloSetupActions .soloStartButton,
+#gameOverScreen .gameOverActions #playAgainButton {
+    --shine:#fff586; --base:#ffc135; --edge:#ed7129;
+    background:linear-gradient(175deg,var(--shine),var(--base) 76%); border-color:#321934;
+}
+#startScreen .playModes button { justify-content:flex-start; gap:1.25cqw; transform:skew(-6deg) }
+.playModes svg { width:3.2cqw; height:3.2cqw; fill:currentColor; transform:skew(6deg) }
+#startScreen .playModes button::after {
+    content:""; width:0; height:0; margin-left:auto;
+    border-block:.85cqw solid transparent; border-left:1.15cqw solid currentColor;
+}
+#startScreen .playModes button:is(:hover,:focus-visible) { transform:skew(-6deg) translateX(.65cqw); filter:brightness(1.08) }
+#startScreen .playModes button:active { transform:translateY(.48cqw) }
+#startScreen .soloSetupFrame.active { color:#321934 }
+#startScreen .soloSetupHeader h1,#gameOverScreen #winnerText {
+    color:#fff3b2; paint-order:stroke fill; -webkit-text-stroke:.65cqw #321934;
+    font-style:italic; text-shadow:0 .42cqw #321934;
+}
+#startScreen .soloSetupHeader p { color:#321934; font-weight:bold }
+.soloSetupCard, #gameOverScreen .gameOverContent {
+    background:repeating-linear-gradient(120deg,#fff0cd 0 8px,#fff4d9 8px 16px);
+    border-color:#321934; box-shadow:0 .6cqw #321934;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .riderArt i { animation:twinkle 2.1s ease-in-out infinite alternate }
+    .riderArt i:nth-of-type(2) { animation-delay:-1.4s }
+    @keyframes twinkle { to { transform:scale(.62) rotate(15deg) } }
+}
+@media (max-width:640px) and (orientation:portrait) {
+    .riderArt { width:77%; top:30%; right:0 }
+    .posterCopy { width:100%; margin:0 }
+    #startScreen .poster .wordmark { font-size:14cqw; margin:0 0 6cqw }
+    .playModes { width:98%; gap:3cqw }
+    #startScreen .playModes button,#startScreen .soloSetupActions button { font-size:4.5cqw; padding:2.6cqw 4cqw; border-radius:3cqw; border-width:.6cqw }
+    .playModes svg { width:6cqw; height:6cqw }
+}

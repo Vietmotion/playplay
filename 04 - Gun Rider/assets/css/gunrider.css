@@ -876,140 +876,6 @@
             box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
         }
 
-        #controls {
-            position: absolute;
-            top: 12px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            z-index: 5;
-        }
-
-        .turnTimerBox {
-            background: rgba(26, 26, 46, 0.85);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 12px;
-            border: 1px solid rgba(78, 205, 196, 0.3);
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .windIndicator {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 12px;
-            background: rgba(78, 205, 196, 0.15);
-            border: 2px solid rgba(78, 205, 196, 0.4);
-            font-weight: 600;
-            font-size: 14px;
-            color: #4ecdc4;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.2);
-        }
-
-        .windIcon {
-            font-size: 18px;
-        }
-
-        .windArrow {
-            font-size: 16px;
-            color: #4ecdc4;
-            min-width: 20px;
-        }
-
-        .turnDot {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            display: inline-block;
-            border: 2px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
-        }
-
-        .turnTimer {
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            color: rgba(255, 255, 255, 0.9);
-            min-width: 48px;
-            text-align: right;
-        }
-
-        .turnDot.p1 {
-            background: #4ecdc4;
-        }
-
-        .turnDot.p2 {
-            background: #ff6b6b;
-        }
-
-        .matchClockBox {
-            background: rgba(26, 26, 46, 0.85);
-            backdrop-filter: blur(10px);
-            padding: 8px 14px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 170, 120, 0.35);
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-
-        .matchClockLabel {
-            opacity: 0.78;
-            letter-spacing: 0.2px;
-        }
-
-        .matchClockValue {
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            min-width: 44px;
-            text-align: right;
-            color: #ffd0b0;
-        }
-
-        #ultimateButton {
-            position: absolute;
-            left: 1091px;
-            top: 602px;
-            width: 66px;
-            height: 70px;
-            z-index: 6;
-            border-radius: 9px;
-            border: none;
-            background: transparent;
-            color: transparent;
-            font-size: 0;
-            box-shadow: none;
-            cursor: default;
-            display: none;
-            transition: none;
-        }
-
-        #ultimateButton.charged {
-            background: transparent;
-            box-shadow: none;
-        }
-
-        #ultimateButton.ready {
-            cursor: pointer;
-            transform: none;
-        }
-
-        #ultimateButton.armed {
-            background: transparent;
-            box-shadow: none;
-        }
-
         /* ---- Lobby UI v2 polish (align to design draft) ---- */
         #startScreen {
             background: rgba(6, 8, 14, 0.92);
@@ -2063,4 +1929,178 @@
         #gameContainer button:active {
             transform: translateY(1px) scale(0.97);
             filter: brightness(0.9);
+        }
+
+        #startScreen .soloSetupFrame {
+            height: 100%;
+            overflow: auto;
+            padding: clamp(18px, 4vw, 46px);
+            text-align: left;
+            background: radial-gradient(ellipse at top right, #39251c 0%, transparent 65%), #101321;
+        }
+
+        #startScreen .soloSetupFrame.active {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #startScreen .soloSetupHeader h1 {
+            margin: 0;
+            font-size: clamp(28px, 4vw, 52px);
+            line-height: 1.15;
+            color: #fff;
+            background: none;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .soloSetupHeader p,
+        .soloSetupCardCopy p {
+            color: #cbd1de;
+        }
+
+        .soloSetupHeader .soloSetupLabel,
+        .soloSetupCardCopy .soloSetupLabel {
+            color: #ffba68;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .soloSetupCards {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+            gap: 16px;
+        }
+
+        .soloSetupCard {
+            overflow: hidden;
+            border: 1px solid #495268;
+            border-radius: 16px;
+            background: #1a2030;
+        }
+
+        .soloSetupCard img {
+            display: block;
+            width: 100%;
+            height: clamp(125px, 21vw, 242px);
+            object-fit: cover;
+            background: #141926;
+        }
+
+        .soloSetupCard .soloCharacterArt {
+            padding: 18px;
+            object-fit: contain;
+            background: radial-gradient(ellipse, #3d465d, #141926 74%);
+        }
+
+        .soloSetupCard .soloMapArt {
+            object-fit: contain;
+        }
+
+        .soloSetupCardCopy {
+            padding: 14px 18px 18px;
+        }
+
+        .soloSetupActions,
+        .gameOverActions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .soloSetupActions {
+            justify-content: flex-end;
+            margin-top: auto;
+        }
+
+        #startScreen .soloSetupActions button,
+        .gameOverActions #changeSetupButton {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 1px solid #8190ac;
+            background: #232c41;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        #startScreen .soloSetupActions .soloStartButton {
+            border-color: #ffba68;
+            background: #ffba68;
+            color: #20170d;
+        }
+
+        #startScreen .soloSetupActions button:focus-visible,
+        .gameOverActions button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 3px;
+        }
+
+        .soloControlsHint:not([hidden]) {
+            position: absolute;
+            z-index: 6;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 16px;
+            width: max-content;
+            max-width: calc(100% - 24px);
+            padding: 8px 12px;
+            border: 1px solid #92a0b7;
+            border-radius: 10px;
+            background: #141926;
+            color: #fff;
+            font-size: 13px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .soloControlsHint kbd {
+            display: inline-block;
+            min-width: 20px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            background: #3a4760;
+            font: inherit;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1200px) {
+            #gameContainer {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #startScreen .soloSetupCards {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #startScreen .mainTitleTop {
+                left: auto;
+                right: 12px;
+            }
+
+            #startScreen .modeChoiceButton {
+                width: 43%;
+                min-height: 64px;
+                padding: 6px;
+                top: 75%;
+            }
+
+            #startScreen .modeChoiceButton.multiplayer {
+                left: 5%;
+            }
+
+            #startScreen .modeChoiceButton.bot {
+                left: 52%;
+            }
         }

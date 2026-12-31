@@ -30,6 +30,10 @@ This workspace contains multiple web games. As the project grows, this file help
 
 ## Gun Rider
 **File:** [04 - Gun Rider/gunrider.html](04%20-%20Gun%20Rider/gunrider.html)
+- **Shoot da bot!** opens a solo setup with CatRket and Banhkeo. Start without
+  signing in. The controls hint stays up until the first player shot; the
+  results screen lets you rematch or return to setup.
+- **Shoot ya friend!** still opens the online lobby.
 - Turn flow: `switchTurn()`, `processTurnSwitch()`
 - Projectile: `fire()`, `updateProjectile()`
 - Terrain: `initTerrain()`, `getTerrainHeight()`, `getTerrainSlope()`, `createCrater()`, `smoothTerrain()`
@@ -39,6 +43,16 @@ This workspace contains multiple web games. As the project grows, this file help
   - `updateWind()`
   - `getEffectiveWind()`
   - `updateWindIndicator()`
+
+Gun Rider bundles audio as JavaScript to avoid download manager interception.
+After replacing or adding sounds, update the asset list if needed and run
+`node ".\04 - Gun Rider\tools\build-audio.mjs"` from the repository root.
+Include both generated files, `assets/js/gunrider-audio.js` and
+`assets/js/gunrider-music.js`. The second bundle loads when entering setup.
+
+Run `node "./04 - Gun Rider/tests/browser.mjs"` to test Solo in headless Chrome.
+Set CHROME_PATH if Chrome is installed outside the default Windows location.
+See [Solo maintenance notes](04%20-%20Gun%20Rider/tests/README.md).
 
 ## Notes
 - Scores and authentication use Firebase (configured in [index.html](index.html)).

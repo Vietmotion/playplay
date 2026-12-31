@@ -5,42 +5,75 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gun Rider - Artillery Battle</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/gunrider.css">
+    <link rel="stylesheet" href="assets/css/gunrider.css?v=hud-3">
+    <link rel="stylesheet" href="assets/css/arcade.css?v=candy-2">
+    <link rel="stylesheet" href="assets/css/battle-hud.css?v=2">
 </head>
 <body>
-    <div id="menuBar">
-        <button id="homeButton" onclick="window.location.href='../index.html'">Home</button>
-    </div>
-    <div id="gameTitle">GUN RIDER</div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="paper-cut" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -5 -5 0 15" />
+            <feComposite in2="SourceGraphic" operator="in" />
+        </filter>
+    </svg>
+    <header id="menuBar">
+        <a href="../index.html" aria-label="Playplay home">playplay</a>
+        <button id="mainTitleAuthButton" type="button" onclick="toggleOnlineAuth()">Sign In</button>
+    </header>
     <div id="gameContainer">
-        <canvas id="gameCanvas"></canvas>
+        <canvas id="gameCanvas" tabindex="-1" aria-label="Gun Rider battlefield"></canvas>
         <div id="startScreen">
             <div class="startContent">
-                <div id="mainTitleFrame" class="lobbyFrame mainTitleFrame active">
-                    <div class="mainTitleLayout">
-                        <div class="mainTitleArtWrap" aria-hidden="true">
-                            <img class="mainTitleArt" src="svg/Title-main/Main-Title-and-Logo.svg" alt="Gun Rider title art" />
-                        </div>
-
-                        <div class="mainTitleTop">
-                            <div class="mainTitleAuthRow onlineAuth">
-                                <button id="mainTitleAuthButton" type="button" onclick="toggleOnlineAuth()">Sign In</button>
-                                <div id="onlineAuthStateMain" class="onlineMeta">Auth: checking...</div>
-                            </div>
-                        </div>
-
-                        <div class="modeChoiceRow">
-                            <button class="modeChoiceButton multiplayer" type="button" onclick="openMatchPrep('online')" aria-label="Shoot ya friend">
-                                <span class="main">Shoot</span>
-                                <span class="sub">ya friend!</span>
+                <section id="mainTitleFrame" class="lobbyFrame poster active" aria-label="Gun Rider">
+                    <div class="riderArt" aria-hidden="true">
+                        <div class="helmet"></div>
+                        <img src="../img/gun-rider.png" alt="">
+                        <i>✦</i><i>✦</i><i>✦</i>
+                    </div>
+                    <div class="posterCopy">
+                        <h1 class="wordmark"><span>GUN</span><span>RIDER</span></h1>
+                        <div class="playModes">
+                            <button id="soloModeButton" type="button" onclick="showSoloSetupFrame()" aria-label="Shoot da bot">
+                                <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v8M4 21v6m32-6v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="5" r="4"/><rect x="7" y="11" width="26" height="23" rx="7"/><path d="M14 20v4m12-4v4" stroke="#ffeb75" stroke-linecap="round" stroke-width="4"/></svg>
+                                <span>Shoot da bot!</span>
                             </button>
-                            <button class="modeChoiceButton bot" type="button" onclick="startSinglePlayerBotMatch()" aria-label="Shoot da bot">
-                                <span class="main">Shoot</span>
-                                <span class="sub">da bot!</span>
+                            <button type="button" onclick="openMatchPrep('online')" aria-label="Shoot ya friend">
+                                <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="13" r="7"/><circle cx="29" cy="14" r="6"/><path d="M1 34q0-13 12-13t12 13zm26 0q0-7-4-11 15-5 16 11z"/></svg>
+                                <span>Shoot ya friend!</span>
                             </button>
                         </div>
                     </div>
-                </div>
+                </section>
+
+                <section id="soloSetupFrame" class="lobbyFrame soloSetupFrame" aria-labelledby="soloSetupTitle">
+                    <header class="soloSetupHeader">
+                        <p class="soloSetupLabel">Solo vs. Bot</p>
+                        <h1 id="soloSetupTitle" tabindex="-1">Match Setup</h1>
+                        <p>No sign-in needed.</p>
+                    </header>
+                    <div class="soloSetupCards">
+                        <section class="soloSetupCard" aria-labelledby="soloCharacterName">
+                            <img class="soloCharacterArt" src="svg/char-catrket/CATRKET.svg" alt="" />
+                            <div class="soloSetupCardCopy">
+                                <p class="soloSetupLabel">Character</p>
+                                <h2 id="soloCharacterName">CatRket</h2>
+                                <p>A rocket-riding starter with a charged ultimate.</p>
+                            </div>
+                        </section>
+                        <section class="soloSetupCard" aria-labelledby="soloMapName">
+                            <img class="soloMapArt" data-src="map/map1-banhkeo/Full-Map-Banhkeo-1.png" alt="" />
+                            <div class="soloSetupCardCopy">
+                                <p class="soloSetupLabel">Map</p>
+                                <h2 id="soloMapName">Banhkeo</h2>
+                                <p>A candy-colored arena with floating islands.</p>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="soloSetupActions">
+                        <button class="soloBackButton" type="button" onclick="backFromSoloSetup()">Back</button>
+                        <button class="soloStartButton" type="button" onclick="startSinglePlayerBotMatch()">Start Match</button>
+                    </div>
+                </section>
 
                 <div id="matchPrepFrame" class="lobbyFrame prepFrame">
                     <div class="matchPrepLayout">
@@ -159,32 +192,104 @@
         <div id="gameOverScreen">
             <div class="gameOverContent">
                 <h1 id="winnerText">PLAYER 1 WINS!</h1>
-                <p>Great shooting!</p>
-                <button onclick="playAgain()">Play Again</button>
+
+                <div class="gameOverActions">
+                    <button id="playAgainButton" type="button" onclick="playAgain()">Play Again</button>
+                    <button id="changeSetupButton" type="button" onclick="changeSoloSetup()" hidden>Change Setup</button>
+                </div>
             </div>
         </div>
+        <section id="battleHud" hidden aria-label="Battle controls">
+            <div class="pilot">
+                <div class="portrait"><img alt="" src="svg/char-catrket/CATRKET.svg"></div>
+                <strong id="pilotName"></strong>
+                <button type="button" id="passButton">Pass turn »</button>
+            </div>
+            <div class="vitals">
+                <div class="gauge hp">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <path fill="#ff5069" d="M20 36C-14 15 9 -3 20 10C31 -3 54 15 20 36Z"/>
+                        <path d="M9 16q0-5 5-5" fill="none" stroke="white"/>
+                    </svg>
+                    <div class="track"><i></i><strong></strong></div>
+                </div>
+                <div class="gauge fuel">
+                    <svg viewBox="0 0 40 40" aria-hidden="true">
+                        <path d="M23 21q5-1 5 5t6 1V14l-6-6" fill="none"/>
+                        <path d="M6 35V8q0-3 3-3h12q3 0 3 3v27z" fill="#ffae35"/>
+                        <path d="M10 10h10v8H10z" fill="#fff5b9"/>
+                        <path d="M4 35h22"/>
+                    </svg>
+                    <div class="track"><i></i><strong></strong></div>
+                </div>
+            </div>
+            <div class="powerDeck">
+                <div class="powerHead">
+                    <strong><svg viewBox="0 0 22 28" aria-hidden="true"><path fill="#ffda54" d="M9 1h12l-8 10h8L2 28l6-13H1z"/></svg>POWER</strong>
+                    <span id="powerValue">0%</span>
+                    <span class="spaceKey">SPACE</span>
+                </div>
+                <div class="powerTrack"><div class="powerFill"></div><i class="needle"></i></div>
+                <div class="scale" aria-hidden="true"><b>0</b><b>25</b><b>50</b><b>75</b><b>100</b></div>
+            </div>
+            <button type="button" id="stickySlot" class="ammo" aria-label="Sticky mine (W)" aria-pressed="false">
+                <kbd>W</kbd><img src="svg/char-catrket/projectile-2.svg" alt=""><strong>STICKY</strong>
+            </button>
+            <button type="button" id="ultimateSlot" class="ammo" aria-label="Ultimate (E)" aria-pressed="false">
+                <kbd>E</kbd><img src="svg/char-catrket/projectile-3.svg" alt=""><strong>ULTIMATE</strong>
+                <span class="energyTrack"><i></i></span>
+            </button>
+        </section>
+        <aside id="soloControlsHint" class="soloControlsHint" aria-label="Solo controls" hidden>
+            <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Move</span>
+            <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> Aim</span>
+            <span>Hold <kbd>Space</kbd> to charge, release to fire</span>
+        </aside>
         <div id="controls" aria-label="Game status indicators">
             <div class="turnTimerBox">
-                <span id="turnDot" class="turnDot p1" title="Player 1's turn"></span>
+                <span id="turnDot" class="turnDot p1">P1</span>
                 <span id="turnTimer" class="turnTimer">12.0s</span>
             </div>
             <div id="windIndicator" class="windIndicator">
+                <svg class="breeze" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 11h12a4 4 0 1 0-4-4M2 17h27a5 5 0 1 0-5-5M8 23h11a3.5 3.5 0 1 1-3.5 3.5"/>
+                </svg>
                 <span class="windIcon">WIND</span>
-                <span id="windArrow" class="windArrow">-&gt;</span>
-                <span id="windValue">0.0</span>
+                <span id="windArrow" role="img" aria-label="Calm" data-direction="calm">
+                    <svg viewBox="0 0 46 26" fill="currentColor"><path d="M1 8h5v10H1zm8 0h6v10H9zm9 0h10V1l17 12-17 12v-7H18z"/></svg>
+                </span>
+                <span id="windValue">0</span>
             </div>
             <div class="matchClockBox" aria-label="Match timer">
-                <span class="matchClockLabel">Match</span>
-                <span id="matchClock" class="matchClockValue">00:00</span>
+                <svg viewBox="0 0 32 36" aria-hidden="true" stroke="#291926" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M12 2h8v6h-8zM24 10l4-4 3 3-4 4" fill="#cad8e3"/>
+                    <circle cx="16" cy="20" r="14" fill="#ffaf34"/>
+                    <circle cx="16" cy="20" r="10.5" fill="#fff1bd"/>
+                    <path d="M16 13v7l5 3" fill="none"/>
+                </svg>
+                <span id="matchClock">00:00</span>
             </div>
         </div>
     </div>
 
+    <footer class="keyStrip" aria-label="Keyboard controls">
+        <span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>↑</kbd><kbd>↓</kbd> Aim</span>
+        <span><kbd>Space</kbd> Charge &amp; fire</span><span><kbd>W</kbd> Sticky</span><span><kbd>E</kbd> Ultimate</span>
+    </footer>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     <script src="../firebase-standalone.js"></script>
 
-    <script src="assets/js/gunrider.js"></script>
+    <script src="assets/js/gunrider-audio.js?v=wind-3"></script>
+    <script src="assets/js/simulation-clock.js?v=solo-1"></script>
+    <script src="assets/js/content.js?v=balance-1"></script>
+    <script src="assets/js/sound.js?v=wind-1"></script>
+    <script src="assets/js/bot.js?v=solo-1"></script>
+    <script src="assets/js/killing-time.js?v=balance-1"></script>
+    <script src="assets/js/projectiles.js?v=balance-1"></script>
+    <script src="assets/js/battle-hud.js?v=2"></script>
+    <script src="assets/js/gunrider.js?v=wind-1"></script>
+    <script src="assets/js/controls.js?v=ride-1"></script>
 </body>
 </html>
