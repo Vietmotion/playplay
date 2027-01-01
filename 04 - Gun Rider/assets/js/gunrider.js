@@ -4146,29 +4146,75 @@
             }
         }
 
-        function createCrater(x, y, blastPowerMultiplier = 1) {
-            // Modify terrain to create an actual crater/hole
-            const power = Math.max(0.1, Number(blastPowerMultiplier) || 1);
-            const craterRadius = 60 * power;
-            const craterDepth = 50 * power;
-            
-            const first = Math.max(0, Math.floor(x - craterRadius));
-            const last = Math.min(terrain.length - 1, Math.ceil(x + craterRadius));
-            for (let i = first; i <= last; i++) {
-                const point = terrain[i];
-                const distance = Math.abs(point.x - x);
-                
-                if (distance < craterRadius) {
-                    // Create a smooth crater depression using cosine falloff
-                    const falloff = Math.cos((distance / craterRadius) * Math.PI / 2);
-                    const depression = craterDepth * falloff;
-                    point.y += depression; // Lower the terrain (no limit - can go infinitely deep)
-                }
+        // Sample a union of overlapping disks in normalized impact coordinates.
+        // A private seed keeps the shape stable without consuming bot or wind RNG.
+        function blastProfile(x, y, radius, depth, angle) {
+            let seed = Math.imul(Math.round(x * 16), 73856093) ^
+                Math.imul(Math.round(y * 16), 19349663) ^ soloClock.ticks;
+            const random = () => {
+                seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+                return seed / 4294967296;
+            };
+            const horizontal = Math.cos(angle);
+            const grazing = Math.abs(horizontal);
+            const shift = 0.39 * horizontal;
+            const width = radius * (1 + 0.16 * grazing);
+            const height = depth * (1 - 0.32 * grazing);
+            const disks = [{ x: shift, y: 0.06, r: 0.9 }];
+            for (const side of [-1, 1]) {
+                disks.push({
+                    x: shift + side * (0.74 + random() * 0.12),
+                    y: 0.29 + random() * 0.22,
+                    r: 0.31 + random() * 0.12
+                });
             }
-            
-            // Smooth the terrain to avoid too many sharp peaks and valleys
-            smoothTerrain();
-            
+            if (random() < 0.55) {
+                disks.push({ x: shift + (random() - 0.5) * 0.95, y: 0.73, r: 0.32 + random() * 0.09 });
+            }
+            return {
+                first: Math.max(0, Math.floor(x + width * Math.min(...disks.map(d => d.x - d.r)))),
+                last: Math.min(WORLD_WIDTH, Math.ceil(x + width * Math.max(...disks.map(d => d.x + d.r)))),
+                offset(sx) {
+                    const u = (sx - x) / width;
+                    let edge = 0;
+                    for (const d of disks) {
+                        const square = d.r ** 2 - (u - d.x) ** 2;
+                        if (square <= 0) continue;
+                        const arc = Math.sqrt(square);
+                        // Taper the outside lip so a side disk cannot leave a vertical step.
+                        edge = Math.max(edge, d.y * Math.min(1, arc / (0.88 * d.r)) + arc);
+                    }
+                    return height * edge;
+                }
+            };
+        }
+
+        function createCrater(x, y, blastPowerMultiplier = 1, angle = Math.PI / 2) {
+            const power = Math.max(0.1, Number(blastPowerMultiplier) || 1);
+            const radius = 60 * power;
+            const depth = 50 * power;
+            if (online.active) {
+                // Preserve the existing online terrain simulation.
+                for (let i = Math.max(0, Math.floor(x - radius)); i <= Math.min(terrain.length - 1, Math.ceil(x + radius)); i++) {
+                    const distance = Math.abs(terrain[i].x - x);
+                    if (distance < radius) terrain[i].y += depth * Math.cos(distance / radius * Math.PI / 2);
+                }
+                smoothTerrain();
+            } else {
+                const blast = blastProfile(x, y, radius, depth, angle);
+                const profile = [];
+                for (let i = blast.first; i <= blast.last; i++) {
+                    const drop = blast.offset(i);
+                    // Cut to the blast boundary, never add depth to an existing void.
+                    profile.push(Math.max(0, Math.min(drop * 1.15, y + drop - terrain[i].y)));
+                }
+                for (let i = 0; i < profile.length; i++) {
+                    const cut = (profile[i-1] || 0) + 2 * profile[i] + (profile[i+1] || 0);
+                    terrain[blast.first + i].y += cut / 4;
+                }
+                groundBufferDirty = true;
+            }
+
             // Don't instantly snap players - they will fall with gravity
             // Just update ground angle for when they land
             player1.groundAngle = getSurfaceBelowY(player1.x, player1.y + 40 - SURFACE_SNAP_GRACE).slope;
@@ -4217,10 +4263,11 @@
             }
         }
 
-        function createPlatformCrater(x, y, blastPowerMultiplier = 1) {
+        function createPlatformCrater(x, y, blastPowerMultiplier = 1, angle = Math.PI / 2) {
             const power = Math.max(0.1, Number(blastPowerMultiplier) || 1);
             const craterRadius = 44 * power;
             const circleScale = 0.47;
+            const blast = online.active ? null : blastProfile(x, y, craterRadius, craterRadius * circleScale, angle);
             const punctureRadius = 14 * Math.sqrt(power);
             const punctureThreshold = 11;
 
@@ -4237,8 +4284,8 @@
                 const center = (topAt + bottomAt) / 2;
                 const targetTop = y <= center;
 
-                const minX = Math.max(0, Math.floor(x - craterRadius));
-                const maxX = Math.min(WORLD_WIDTH, Math.ceil(x + craterRadius));
+                const minX = blast?.first ?? Math.max(0, Math.floor(x - craterRadius));
+                const maxX = blast?.last ?? Math.min(WORLD_WIDTH, Math.ceil(x + craterRadius));
                 let touched = false;
 
                 for (let sx = minX; sx <= maxX; sx++) {
@@ -4247,12 +4294,9 @@
                     if (topY === null || topY === undefined || bottomY === null || bottomY === undefined) {
                         continue;
                     }
-                    const dx = sx - x;
-                    const inside = craterRadius * craterRadius - dx * dx;
-                    if (inside <= 0) {
-                        continue;
-                    }
-                    const arc = Math.sqrt(inside) * circleScale;
+                    const arc = blast ? blast.offset(sx) :
+                        Math.sqrt(Math.max(0, craterRadius ** 2 - (sx - x) ** 2)) * circleScale;
+                    if (arc <= 0) continue;
 
                     if (targetTop) {
                         const carvedTop = y + arc;
@@ -5106,7 +5150,8 @@
             ctx.restore();
         }
 
-        function drawImageMapGroundCutOutlines(drawX, drawY, imgMain) {
+        let groundOutline = null;
+        function buildGroundOutline(drawX, drawY, imgMain) {
             if (!imgMain || !imageMapGroundBaselineHeights || !imageMapGroundBaselineHeights.length) {
                 return;
             }
@@ -5139,17 +5184,15 @@
                 4
             );
 
-            drawOutlineRanges(
-                changedRanges,
-                (x) => {
-                    const currentPoint = terrain[x];
-                    return currentPoint && Number.isFinite(currentPoint.y)
-                        ? currentPoint.y
-                        : getTerrainHeight(x);
-                },
-                strokeStyle,
-                1.4
-            );
+            const path = new Path2D();
+            for (const {start, end} of changedRanges) {
+                for (let x = start; x <= end; x++) {
+                    const y = Number.isFinite(terrain[x]?.y) ? terrain[x].y : getTerrainHeight(x);
+                    if (x === start) path.moveTo(x, y);
+                    else path.lineTo(x, y);
+                }
+            }
+            return {path, strokeStyle};
         }
 
         function drawImageMapPlatformCutOutlines(platformBody, textureImage) {
@@ -5243,10 +5286,19 @@
                 bufferCtx.fill();
                 bufferCtx.globalCompositeOperation = 'source-over';
 
+                // Recompute crater edges only when the terrain buffer changes.
+                groundOutline = buildGroundOutline(drawX, drawY, imgMain);
                 groundBufferDirty = false;
             }
             ctx.drawImage(IMAGE_MAP_MAIN_LAYER_BUFFER, drawX, drawY, drawW, drawH);
-            drawImageMapGroundCutOutlines(drawX, drawY, imgMain);
+            if (groundOutline) {
+                ctx.save();
+                ctx.strokeStyle = groundOutline.strokeStyle;
+                ctx.lineWidth = 1.4;
+                ctx.lineJoin = ctx.lineCap = 'round';
+                ctx.stroke(groundOutline.path);
+                ctx.restore();
+            }
         }
 
         function drawImageMapPlatformBodyWithCraterCut(platformBody) {

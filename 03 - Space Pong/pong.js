@@ -556,8 +556,15 @@ function update() {
 const sprites = {};
 function cache(name, src) {
     const image = new Image();
+    image.onload = () => {
+        const raster = document.createElement('canvas');
+        const scale = name === 'sky' ? 1 : 2;
+        raster.width = image.naturalWidth * scale;
+        raster.height = image.naturalHeight * scale;
+        raster.getContext('2d').drawImage(image,0,0,raster.width,raster.height);
+        sprites[name] = raster;
+    };
     image.src = src;
-    sprites[name] = image;
 }
 function svg(name,w,h,body) {
     cache(name,'data:image/svg+xml,' + encodeURIComponent(
@@ -582,7 +589,7 @@ for (const [type,path] of Object.entries(icons)) {
 }
 function sprite(name,x,y,w,h) {
     const img = sprites[name];
-    if (img.naturalWidth) ctx.drawImage(img,x,y,w,h);
+    if (img) ctx.drawImage(img,x,y,w,h);
     else { ctx.fillStyle = name === 'sky' ? '#080c21' : 'white'; ctx.fillRect(x,y,w,h); }
 }
 function label(str,x,y,size,color) {
@@ -595,7 +602,12 @@ function circle(x,y,r) {
     ctx.beginPath();
     ctx.arc(x,y,r,0,Math.PI*2);
 }
-function draw() {
+// Keep just one frame texture. Only stage or match-point changes affect its glow.
+const rim = document.createElement('canvas');
+rim.width = canvas.width;
+rim.height = canvas.height;
+const rimCtx = rim.getContext('2d');
+function draw(alpha) {
     const live = game.isRunning;
     const match = Math.max(game.playerScore,game.computerScore) === 9;
     const tint = colors[tier()];
@@ -607,12 +619,15 @@ function draw() {
         ctx.fillRect((star.x + game.time * r * .12)%1000,star.y,r,r);
     }
     if (match) { ctx.fillStyle='#00051877'; ctx.fillRect(0,0,1000,700); }
-    ctx.save();
-    ctx.strokeStyle = ctx.shadowColor = edge;
-    ctx.shadowBlur = 20;
-    ctx.lineWidth = match || tier() >= 3 ? 7 : 3;
-    ctx.strokeRect(1,1,998,698);
-    ctx.restore();
+    const thickness = match || tier() >= 3 ? 7 : 3;
+    if (rimCtx.strokeStyle !== edge || rimCtx.lineWidth !== thickness) {
+        rimCtx.clearRect(0,0,rim.width,rim.height);
+        rimCtx.strokeStyle = rimCtx.shadowColor = edge;
+        rimCtx.shadowBlur = 20;
+        rimCtx.lineWidth = thickness;
+        rimCtx.strokeRect(1,1,998,698);
+    }
+    ctx.drawImage(rim,0,0);
     if (live) {
         label(game.playerScore,385,93,86,cyan+'88');
         label(game.computerScore,615,93,86,pink+'88');
@@ -627,7 +642,7 @@ function draw() {
         const color = pad === player ? cyan : pink;
         ctx.shadowColor = color;
         ctx.shadowBlur = 18;
-        sprite(color,pad.x,pad.y,18,pad.height);
+        sprite(color,pad.x,pad.y + ((pad.previousY ?? pad.y)-pad.y)*(1-alpha),18,pad.height);
     }
     for (const p of game.powerUps) {
         const r = 18 + p.scale*2;
@@ -656,10 +671,13 @@ function draw() {
         ctx.globalAlpha = 1;
         ctx.shadowColor = glow;
         ctx.shadowBlur = 24;
-        circle(ball.x,ball.y,12);
+        const previous = ball.trail.at(-1) || ball;
+        const x = previous.x + (ball.x-previous.x)*alpha;
+        const y = previous.y + (ball.y-previous.y)*alpha;
+        circle(x,y,12);
         ctx.fill();
         ctx.fillStyle = 'white';
-        circle(ball.x,ball.y,7);
+        circle(x,y,7);
         ctx.fill();
     }
     ctx.restore();
@@ -668,14 +686,21 @@ function draw() {
 generateBackgroundParticles();
 window.addEventListener('blur', () => { for (const key in keys) keys[key] = false; });
 let last = performance.now(), elapsed = 0;
+document.addEventListener('visibilitychange', () => {
+    last = performance.now();
+    elapsed = 0;
+});
 function frame(now) {
-    elapsed += Math.min(100, now-last);
+    elapsed += Math.max(0, Math.min(100, now-last));
     last = now;
-    while (elapsed >= 1000/60) {
+    const step = 1000/60;
+    while (elapsed >= step/2) {
+        player.previousY = player.y;
+        computer.previousY = computer.y;
         update();
-        elapsed -= 1000/60;
+        elapsed -= step;
     }
-    draw();
+    draw(0.5 + elapsed/step);
     requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

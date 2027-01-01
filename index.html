@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="img/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>playplay - Free Web Games</title>
@@ -14,14 +15,14 @@
 
 
         body { background:#080808; color:white; font-family:Arial,sans-serif; }
-        header, main { width:min(92%, 1020px, max(780px, 91vh)); margin:auto; }
+        header, main { width:min(92%, 1360px); margin:auto; }
         header, nav { display:flex; align-items:center; justify-content:space-between; gap:10px; }
         header { padding:24px 0 30px; }
         h1, main span { font:1000 44px/.95 'Arial Black',Arial,sans-serif; letter-spacing:-.095em; transform:rotate(-5deg); -webkit-text-stroke:.035em }
         nav button { background:white; color:black; border:0; border-radius:24px; padding:10px 18px; font:bold 15px Arial; cursor:pointer }
         nav button:hover { background:#ffed37 }
         #userEmail { max-width:18vw; overflow:hidden; text-overflow:ellipsis }
-        main { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,1.45vw,22px); padding-bottom:36px }
+        main { display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(12px,1.45vw,22px); padding-bottom:36px }
         main > * {
             position:relative; container-type:inline-size; aspect-ratio:5/7;
             background:var(--paper); color:#080808; border:0; border-radius:11% / 8%;
@@ -33,15 +34,22 @@
         main i { position:absolute; width:88%; aspect-ratio:1; left:6%; bottom:11%;
             background:url(img/cards.png) var(--pos) / 300% 200%; filter:url(#ink); transition:transform .18s ease-out }
         main [data-game=gunrider] i { background:url(img/gun-rider.png) center / contain no-repeat; filter:none; mix-blend-mode:multiply; width:82%; left:9% }
-        main [data-game=spacepong] i { background:url(img/space-pong.png) center / contain no-repeat; filter:none; width:94%; left:3%; bottom:9% }
+        main [data-game=spacepong] {
+            color:white; overflow:hidden;
+            background:url(img/pong-orbit.svg) center / cover, radial-gradient(ellipse at 70% 60%,#48277e,#171649 52%,#090e2b);
+            box-shadow:inset 0 0 0 1px #7778ed66;
+        }
+        main [data-game=spacepong] strong { transform:skew(-8deg); text-shadow:0 .055em #6552cc }
+        main [data-game=spacepong] em { color:#69f6ff; font-style:normal }
+        main [data-game=spacepong] i { background:url(img/pong-comet.svg) center / contain no-repeat; filter:none; width:100%; left:0; bottom:9% }
         main span, main b { position:absolute; bottom:6%; left:9%; font-size:7cqw }
         main b { left:auto; right:9%; font:900 5cqw/1 'Arial Black',Arial,sans-serif; letter-spacing:-.05em }
-        main button:disabled { cursor:default; opacity:1 }
+        main [data-game=garden] i { background:url(img/garden.svg) center / contain no-repeat; filter:none; width:94%; left:3%; bottom:12% }
         main > :focus-visible { outline:3px solid white; outline-offset:4px }
         @media (prefers-reduced-motion:no-preference) {
             main > :is(:hover,:focus-visible):not(:disabled) i { transform:translateY(-3%) rotate(-5deg) }
         }
-        @media(max-width:680px){
+        @media(max-width:840px){
             main { grid-template-columns:repeat(2,1fr) }
             h1 { font-size:32px }
             #userEmail { display:none!important }
@@ -112,19 +120,19 @@
             <strong>Gun<br>rider</strong><i></i>
             <span>playplay</span><b>04</b>
         </a>
-        <a href="03 - Space Pong/spacepong.html" data-game="spacepong" style="--paper:#55b6ff">
-            <strong>Space<br>pong</strong><i></i>
+        <a href="03 - Space Pong/spacepong.html" data-game="spacepong">
+            <strong>Space<br><em>pong</em></strong><i></i>
             <span>playplay</span><b>03</b>
         </a>
-        <button disabled style="--paper:#ffed37; --pos:50% 0%">
-            <strong>Tower<br>defense</strong><i></i>
-            <span>playplay</span><b>02 / SOON</b>
-        </button>
-        <a href="05 - Chess War/chess-war.html" data-game="chesswar" style="--paper:#c5c3c1; --pos:50% 100%">
+        <a href="06 - Garden/garden.html" data-game="garden" style="--paper:#a7ed91">
+            <strong>Garden</strong><i></i>
+            <span>playplay</span><b>06</b>
+        </a>
+        <a hidden href="05 - Chess War/chess-war.html" data-game="chesswar" style="--paper:#c5c3c1; --pos:50% 100%">
             <strong>Chess<br>war</strong><i></i>
             <span>playplay</span><b>05</b>
         </a>
-        <button id="random" style="--paper:#ffaacc; --pos:100% 100%">
+        <button hidden id="random" style="--paper:#ffaacc; --pos:100% 100%">
             <strong>Surprise<br>me!</strong><i></i>
             <span>playplay</span><b>??</b>
         </button>
@@ -447,7 +455,7 @@
             setTimeout(navigate, 600);
         }
 
-        const games = document.querySelectorAll('main a[data-game]');
+        const games = document.querySelectorAll('main a[data-game]:not([hidden])');
         games.forEach(link => link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();

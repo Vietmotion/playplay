@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../img/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tower Defense - Protect the Kingdom!</title>
@@ -411,7 +412,11 @@
             canvas.height = canvas.offsetHeight;
         }
         resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            rebuildMap();
+            if (!game.running) draw();
+        });
 
         // Home button
         document.getElementById('homeButton').addEventListener('click', () => {
@@ -786,29 +791,7 @@
         }
 
         // Draw grid
-        function drawGrid() {
-            ctx.strokeStyle = 'rgba(78, 205, 196, 0.15)';
-            ctx.lineWidth = 1;
-            
-            // Vertical lines
-            for (let x = 0; x <= canvas.width; x += game.gridSize) {
-                ctx.beginPath();
-                ctx.moveTo(x, 0);
-                ctx.lineTo(x, canvas.height);
-                ctx.stroke();
-            }
-            
-            // Horizontal lines
-            for (let y = 0; y <= canvas.height; y += game.gridSize) {
-                ctx.beginPath();
-                ctx.moveTo(0, y);
-                ctx.lineTo(canvas.width, y);
-                ctx.stroke();
-            }
-        }
-
-        // Draw grid
-        function drawGrid() {
+        function drawGrid(ctx) {
             ctx.strokeStyle = 'rgba(78, 205, 196, 0.15)';
             ctx.lineWidth = 1;
             
@@ -830,7 +813,7 @@
         }
 
         // Draw path
-        function drawPath() {
+        function drawPath(ctx) {
             ctx.strokeStyle = 'rgba(100, 100, 100, 0.5)';
             ctx.lineWidth = 100;
             ctx.lineCap = 'round';
@@ -1066,12 +1049,21 @@
             }
         }
 
+        const mapLayer = document.createElement('canvas');
+        function rebuildMap() {
+            mapLayer.width = canvas.width;
+            mapLayer.height = canvas.height;
+            const mapContext = mapLayer.getContext('2d');
+            drawGrid(mapContext);
+            drawPath(mapContext);
+        }
+        rebuildMap();
+
         // Draw game
         function draw() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            drawGrid();
-            drawPath();
+            ctx.drawImage(mapLayer, 0, 0);
 
             for (const tower of towers) {
                 tower.draw();
@@ -1124,7 +1116,7 @@
         function gameLoop() {
             update();
             draw();
-            requestAnimationFrame(gameLoop);
+            if (game.running) requestAnimationFrame(gameLoop);
         }
 
         // Start game
@@ -1132,6 +1124,7 @@
             document.getElementById('startScreen').style.display = 'none';
             game.running = true;
             game.started = true;
+            requestAnimationFrame(gameLoop);
             spawnWave();
         });
 
@@ -1147,7 +1140,7 @@
             document.getElementById('gameOverScreen').style.display = 'flex';
         }
 
-        gameLoop();
+        draw();
     </script>
 </body>
 </html>

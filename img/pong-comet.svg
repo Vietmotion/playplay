@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+ <defs>
+  <filter id="blur" x="-100%" width="300%" y="-50%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+  <g id="pad">
+   <rect width="24" height="120" rx="12" fill="currentColor" filter="url(#blur)"/>
+   <path d="M0 10L12 0L24 10V110L12 120L0 110Z" fill="currentColor" stroke="#070727" stroke-width="4"/>
+   <rect x="6" y="12" width="12" height="96" rx="6" fill="#151337"/>
+   <rect x="10" y="15" width="4" height="90" rx="2" fill="currentColor"/>
+   <path fill="white" d="M0 51H24V69H0Z"/>
+  </g>
+ </defs>
+ <use href="#pad" x="20" y="151" color="#48f5ff"/>
+ <g transform="rotate(-20 178 155)">
+  <path d="M185 99L58 119L102 130L32 153L93 165L52 185L180 211Z" fill="#6a56ff"/>
+  <path d="M173 108L78 125L132 135L48 154L118 163L84 181L179 201Z" fill="#51efff"/>
+  <path d="M171 130L76 154L170 179Z" fill="white"/>
+  <path d="M53 101H105M66 207H116M89 94H119" stroke="#72eaff" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <path d="M228 113L230 64L251 95L263 43L272 94L300 86L274 124L285 170L256 142L241 178Z" fill="#ff659e"/>
+ <path d="M237 122L242 97L256 110L264 78L270 116L261 143Z" fill="#fff697"/>
+ <use href="#pad" x="276" y="49" color="#ff538f"/>
+ <g transform="translate(179 155) rotate(-17)" stroke="#0b0d32" stroke-width="5" stroke-linejoin="round">
+  <circle r="62" fill="#99c4ff"/>
+  <path d="M-61-6A62 62 0 0 1 55-28Q62 34 7 46Q-48 49-61-6" fill="white" stroke="none"/>
+  <path d="M-30-29Q-19-47 29-44Q58-44 61-13Q66 16 40 22Q-1 27-22 12Q-40 0-30-29Z" fill="#1d1947"/>
+  <path d="M-21-19Q-13-35 18-35" stroke="#7164b7" fill="none" stroke-linecap="round"/>
+  <path d="M-4-14L14-4L-3 5M46-16L34-5L48 2" fill="none" stroke="#66ffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-2 29Q17 36 35 29Q17 62-2 29Z" fill="#ff669a" stroke-width="4"/>
+  <circle cx="-45" cy="-4" r="15" fill="#8071ed"/>
+  <circle cx="-45" cy="-4" r="7" fill="#78ffff" stroke="none"/>
+ </g>
+</svg>

@@ -69,7 +69,7 @@ function createArena(c){
     PlayplayArt(g).text('playplay',0,0,80,'#a5d9ff');
     const effects=[];
     function pop(x,y,label,color){
-        effects.push({x,y,label,color,life:32});
+        effects.push({x,y,label,color,born:game.time});
     }
     // Pre-render the silhouettes; pupils and tilt still follow the player.
     function enemySprite(radius,kind,color){
@@ -93,11 +93,15 @@ function createArena(c){
     }
     const fury=enemySprite(22,'fury','#ff692e'), normal=enemySprite(15,'normal',red), fast=enemySprite(15,'fast',yellow),
           large=enemySprite(30,'large','#af88ff'), mega=enemySprite(60,'mega',pink);
+    // Interpolate only the rendered positions. Collision checks use the simulation state.
+    let blend=1;
+    const drawX=a=>a.x+((a.previousX??a.x)-a.x)*(1-blend);
+    const drawY=a=>a.y+((a.previousY??a.y)-a.y)*(1-blend);
     function actor(a,hero,t){
         const r=a.radius, step=Math.sin(t*.23+a.x*.02);
         const angle=Math.atan2(player.y-a.y,player.x-a.x);
         const dx=hero?player.lookX:Math.cos(angle), dy=hero?player.lookY:Math.sin(angle);
-        c.save();c.translate(a.x,a.y);
+        c.save();c.translate(drawX(a),drawY(a));
         oval(0,r*1.15,r,.26*r,'#17345665',0);
         c.scale(r/20,r/20);
         if(hero){
@@ -128,9 +132,9 @@ function createArena(c){
         c.restore();
         if(hero||a.maxHealth>1){
             const ratio=Math.max(0,a.health/a.maxHealth);
-            const y=Math.min(939,a.y+r+(hero?20:10));
-            box(a.x-26,y,52,9,4,ink,0);
-            box(a.x-24,y+2,48*ratio,5,2,hero?(ratio>.3?mint:red):white,0);
+            const y=Math.min(939,drawY(a)+r+(hero?20:10));
+            box(drawX(a)-26,y,52,9,4,ink,0);
+            box(drawX(a)-24,y+2,48*ratio,5,2,hero?(ratio>.3?mint:red):white,0);
         }
     }
     function icon(type,x,y){
@@ -150,11 +154,12 @@ function createArena(c){
     }
     const sparks=[];
     function hit({x,y},color){
-        sparks.push({x,y,color,age:0});
+        sparks.push({x,y,color,born:game.time});
     }
     function drawHits(){
         for(let i=sparks.length-1;i>=0;i--){
-            const spark=sparks[i], t=spark.age/13;
+            const spark=sparks[i], t=(game.time-spark.born)/13;
+            if(t>=1){ sparks.splice(i,1); continue; }
             c.save();
             c.translate(spark.x,spark.y);
             c.globalAlpha=1-t*t;
@@ -164,11 +169,11 @@ function createArena(c){
                 box(6+19*t,-1.5,10*(1-t),3,1,spark.color,1);
             }
             c.restore();
-            if(++spark.age>=13)sparks.splice(i,1);
+
         }
     }
     function attack(){
-        c.save();c.translate(player.x,player.y);
+        c.save();c.translate(drawX(player),drawY(player));
         if(sword.isSwinging){
             const angle=tau*sword.swingProgress/sword.swingDuration;
             c.rotate(angle);
@@ -224,14 +229,15 @@ function createArena(c){
         badge(1150,230,'dash','DASH','SHIFT',1-player.dashWait/100);
         c.restore();
     }
-    return {pop,hit,draw(){
+    return {pop,hit,draw(alpha=1){
+        blend=alpha;
         if(!game.isRunning)return;
         c.drawImage(images['backgrounds/court']||court,0,0,1400,950);
         for(const item of powerUps){
             oval(item.x,item.y+26,20,4,'#17345655',0);
             icon(item.type,item.x,item.y+3*Math.sin(game.time*.09));
         }
-        for(const e of enemies)actor(e,false,game.time);
+        for(const e of enemies)actor(e,false,game.time-1+alpha);
         attack();
         drawHits();
         for(const p of particles){
@@ -239,14 +245,15 @@ function createArena(c){
             const size=8*p.life;
             box(-size,-size/2,size*2,size,1,p.color,1.5);c.restore();
         }
-        actor(player,true,game.time);
+        actor(player,true,game.time-1+alpha);
         for(let i=effects.length-1;i>=0;i--){
-            const fx=effects[i];
-            c.save();c.translate(Math.max(75,Math.min(1325,fx.x)),Math.max(90,fx.y-55-(32-fx.life)));
-            c.rotate(-.13);c.globalAlpha=Math.min(1,fx.life/10);
+            const fx=effects[i], life=32-(game.time-fx.born);
+            if(life<=0){ effects.splice(i,1); continue; }
+            c.save();c.translate(Math.max(75,Math.min(1325,fx.x)),Math.max(90,fx.y-55-(32-life)));
+            c.rotate(-.13);c.globalAlpha=Math.min(1,life/10);
             c.scale(1,.6);burst(0,0,72,11,fx.color,3,.72);c.scale(1,1/.6);
             text(fx.label,0,1,20);c.restore();
-            if(--fx.life<=0)effects.splice(i,1);
+
         }
         hud();
     }};

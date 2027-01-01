@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../img/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>So Many Of Them!</title>
@@ -1092,14 +1093,18 @@
             const elapsed = previousTime === null ? tickMs : now - previousTime;
             previousTime = now;
             pending += Math.min(elapsed, tickMs * 3);
-            // Half-tick rounding absorbs small rAF timestamp fluctuations.
-            if (pending >= tickMs / 2) {
-                while (pending >= tickMs / 2 && game.isRunning) {
-                    pending -= tickMs;
-                    update();
+            // Render intermediate positions even on displays faster than 60 Hz.
+            while (pending >= tickMs / 2 && game.isRunning) {
+                pending -= tickMs;
+                player.previousX = player.x;
+                player.previousY = player.y;
+                for (const enemy of enemies) {
+                    enemy.previousX = enemy.x;
+                    enemy.previousY = enemy.y;
                 }
-                arena.draw();
+                update();
             }
+            arena.draw(0.5 + pending / tickMs);
             if (game.isRunning) requestAnimationFrame(gameLoop);
         }
     </script>

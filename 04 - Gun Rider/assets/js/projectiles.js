@@ -96,11 +96,11 @@ function detonateStickyMine(mine) {
     createExplosion(mine.x, explosionY, mine.blastPowerMultiplier);
 
     if (attachedToPlatform || isPointInPlatform(mine.x, mine.y) || (surface && surface.source === 'platform')) {
-        createPlatformCrater(mine.x, mine.y, mine.platformBreakMultiplier);
+        createPlatformCrater(mine.x, mine.y, mine.platformBreakMultiplier, mine.renderAngle);
     }
 
     if (!attachedToPlatform && surface && surface.source === 'ground') {
-        createCrater(mine.x, surface.y, mine.groundBreakMultiplier);
+        createCrater(mine.x, surface.y, mine.groundBreakMultiplier, mine.renderAngle);
     }
 
     const previousImpact = activeImpactProfile;
@@ -213,7 +213,7 @@ function resolveProjectileContact() {
         const blastPower = getProjectileMultiplier('blastPowerMultiplier', 1);
         const platformBreak = getProjectileMultiplier('platformBreakMultiplier', 1);
         createExplosion(projectile.x, projectile.y, blastPower);
-        createPlatformCrater(projectile.x, projectile.y, platformBreak);
+        createPlatformCrater(projectile.x, projectile.y, platformBreak, projectile.renderAngle);
         checkHit(projectile.x, projectile.y);
         game.cameraHoldX = Math.max(0, Math.min(WORLD_WIDTH, projectile.x));
         game.cameraHoldY = Math.max(-CAMERA_TOP_OVERSCAN, Math.min(WORLD_HEIGHT, projectile.y));
@@ -238,7 +238,7 @@ function resolveProjectileContact() {
         const blastPower = getProjectileMultiplier('blastPowerMultiplier', 1);
         const groundBreak = getProjectileMultiplier('groundBreakMultiplier', 1);
         createExplosion(projectile.x, groundY, blastPower);
-        createCrater(projectile.x, groundY, groundBreak);
+        createCrater(projectile.x, groundY, groundBreak, projectile.renderAngle);
         checkHit(projectile.x, groundY);
         game.cameraHoldX = Math.max(0, Math.min(WORLD_WIDTH, projectile.x));
         game.cameraHoldY = Math.max(-CAMERA_TOP_OVERSCAN, Math.min(WORLD_HEIGHT, groundY));

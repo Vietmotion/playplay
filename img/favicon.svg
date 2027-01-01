@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>playplay</title>
+  <g transform="rotate(-7 32 32)">
+    <path fill="#ffed37" stroke="#100f12" stroke-width="4" stroke-linejoin="round"
+      d="M10 8Q10 4 15 4H36C51 4 59 13 59 25S50 46 36 46H29V55Q29 59 25 59H14Q10 59 10 55Z"/>
+    <circle cx="36" cy="25" r="14" fill="white" stroke="#100f12" stroke-width="3.5"/>
+    <circle cx="41" cy="24" r="8" fill="#100f12"/>
+    <circle cx="39" cy="21" r="2.5" fill="white"/>
+  </g>
+</svg>

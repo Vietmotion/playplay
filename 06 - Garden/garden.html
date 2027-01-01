@@ -1,0 +1,18 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vườn nhà · PlayPlay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#bbda90;color:#284638;font: bold 15px system-ui;overflow:hidden}canvas,#plots{position:absolute;inset:0}button,header{background:#fff9e7;color:inherit;border:2px solid #fffef3;border-radius:20px;box-shadow:0 4px 0 #57381b32,0 6px 16px #34421519;font:inherit}button{cursor:pointer;padding:12px 17px;touch-action:manipulation}button:active{translate:0 2px}header{position:absolute;left:4%;top:4%;padding:12px 18px;font-size:19px}small{font-size:13px;margin-left:14px;color:#637753}footer{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}p{background:#244631e0;color:white;padding:8px 15px;border-radius:22px;font-size:14px;margin:0 auto 12px;width:fit-content}#pot{font-size:17px;display:inline-flex;align-items:center;gap:10px;vertical-align:middle}#pot[aria-pressed=true]{background:#ffe3a2;border-color:#fff;outline:3px solid #ba6e36}button:disabled{opacity:.65;cursor:default}#undo{margin-left:10px;vertical-align:middle;height:64px;font-size:24px}
+#plots button{position:absolute;transform:translate(-50%,-50%);padding:0;border-radius:100%;background:#fff9db38;border:2px dashed #fffce3;color:#fffef3;font-size:22px;line-height:1;text-shadow:0 1px 3px #54422d80;box-shadow:none}
+#plots .filled{background:transparent;border:none}
+#plots.ready button:not(.filled){background:#fff3ae66;border-style:solid;color:#fff}
+#plots.ready button:not(.filled):hover{background:#ffe78ac9;outline:3px solid white;color:#70432a}
+@media(min-aspect-ratio: 6/5){
+ footer{left:2%;bottom:3%;transform:none;transform-origin:bottom left}
+}
+@media(min-aspect-ratio: 6/5) and (max-width:820px){
+ footer{transform:scale(.7)}
+}
+</style>
+<canvas></canvas><div id="plots"></div>
+<header>🌱 Vườn nhà <small></small></header>
+<footer><p role="status">Đang mở vườn…</p><button id="pot" aria-pressed="false"><svg width="40" height="36" viewBox="0 0 40 36"><path fill="#bc5937" d="M4 8h32l-5 24Q20 37 9 32Z"/><path fill="#e98b55" d="M6 9h23l-4 23Q16 34 9 32Z"/><rect y="4" width="40" height="10" rx="4" fill="#faab6b"/><ellipse cx="20" cy="5" rx="19" ry="5" fill="#e7874d"/><ellipse cx="20" cy="5" rx="15" ry="3" fill="#793f27"/></svg>Chậu đất nung</button><button id="undo" title="Hoàn tác" aria-label="Hoàn tác" disabled>↶</button></footer>
+<script src="garden.bundle.js"></script></html>

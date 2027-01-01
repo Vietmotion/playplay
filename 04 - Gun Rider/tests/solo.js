@@ -208,6 +208,24 @@ window.addEventListener('load', async () => {
                 && left.surfaceTop[edge] > left.surfaceTop[edge-5], side+' rounded tip');
         }
         initTerrain();
+        function cutSample(angle) {
+            terrain.forEach(p => p.y = 380);
+            createCrater(1200, 380, 1, angle);
+            const depths = terrain.map(p => p.y - 380);
+            const area = depths.reduce((sum,d) => sum + d, 0);
+            const center = depths.reduce((sum,d,x) => sum + d * (x - 1200), 0) / area;
+            return {center, deepest:Math.max(...depths), depths};
+        }
+        const vertical = cutSample(Math.PI / 2);
+        const right = cutSample(0);
+        const left = cutSample(Math.PI);
+        check(left.center < -12 && right.center > 12 && Math.abs(vertical.center) < 10, 'impact direction');
+        check(vertical.deepest > right.deepest && vertical.deepest > left.deepest, 'grazing shot depth');
+        check(right.depths.every((d,x) => d >= 0 && (Math.abs(x-1200) < 120 || d === 0)), 'local removal only');
+        soloClock.ticks++;
+        const varied = cutSample(0);
+        check(varied.depths.some((d,x) => Math.abs(d-right.depths[x]) > 1), 'secondary blast variation');
+        initTerrain();
         const sampleX = 1200;
         const baseline = getTerrainHeight(sampleX);
         createCrater(sampleX, baseline, 0.4);

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 448">
+ <defs>
+  <linearGradient id="world" x2=".3" y2="1">
+   <stop stop-color="#fb95ff"/><stop offset=".45" stop-color="#8861ff"/><stop offset="1" stop-color="#302375"/>
+  </linearGradient>
+  <path id="star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9" fill="white"/>
+  <pattern id="dust" width="97" height="111" patternUnits="userSpaceOnUse">
+   <path stroke="#b8dbff" stroke-linecap="round" stroke-width="2" d="M14 33h0M63 76h0M29 95h0M92 14h0"/>
+   <path stroke="#9c88ee" stroke-linecap="round" d="M40 62h0M70 103h0M8 74h0M52 20h0M83 55h0"/>
+  </pattern>
+ </defs>
+ <rect width="320" height="448" fill="url(#dust)"/>
+ <g transform="translate(280 83) rotate(-32)">
+  <ellipse rx="77" ry="13" fill="none" stroke="#c394ff" stroke-width="6"/>
+  <circle r="39" fill="url(#world)"/>
+  <path d="M-38-8Q0 6 38-8M-32-21Q0-10 32-21" fill="none" stroke="#f1baff" stroke-opacity=".4" stroke-width="4"/>
+  <path d="M-77 0a77 13 0 0 0 154 0" fill="none" stroke="#ffc9ff" stroke-width="6"/>
+ </g>
+ <circle cx="180" cy="614" r="264" fill="#111739" stroke="#5755d0" stroke-width="5"/>
+ <circle cx="180" cy="614" r="269" fill="none" stroke="#77daff"/>
+ <use href="#star" x="247" y="32"/><use href="#star" x="84" y="175"/>
+ <use href="#star" x="268" y="339"/><use href="#star" x="164" y="397"/>
+ <use href="#star" x="26" y="220"/><use href="#star" x="196" y="145"/>
+</svg>

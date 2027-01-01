@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../img/favicon.svg">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Chess War</title>
@@ -290,7 +291,8 @@
             width: 100%;
             background: linear-gradient(90deg, #4ade80, #fbbf24);
             border-radius: 3px;
-            transition: width 0.1s linear;
+            transform-origin: left;
+            transition: transform 0.1s linear;
         }
 
         #cooldownText {
@@ -928,7 +930,7 @@
         }
 
         // Draw the isometric board
-        function drawBoard() {
+        function drawBoard(ctx) {
             for (let row = 0; row < BOARD_SIZE; row++) {
                 for (let col = 0; col < BOARD_SIZE; col++) {
                     const { x, y } = boardToScreen(row, col);
@@ -1049,9 +1051,15 @@
         }
 
         // Main render function
+        // Static tiles only. Selection and animated pieces remain on the main canvas.
+        const boardLayer = document.createElement('canvas');
+        boardLayer.width = canvas.width;
+        boardLayer.height = canvas.height;
+        drawBoard(boardLayer.getContext('2d'));
+
         function render() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            drawBoard();
+            ctx.drawImage(boardLayer, 0, 0);
             drawHighlightedRows();
             drawPieces();
         }
@@ -1133,7 +1141,7 @@
             }
 
             const remainingSeconds = Math.ceil(remainingMs / 1000);
-            overlayMain.textContent = `PREPARE ${remainingSeconds}`;
+            setText(overlayMain, `PREPARE ${remainingSeconds}`);
         }
 
         function setBuyFeedback(message, tone = '') {
@@ -1676,30 +1684,40 @@
         }
 
         // Update UI
+        function setText(node, value) {
+            if (node.textContent !== String(value)) node.textContent = value;
+        }
+        let lastMeta = '';
+        let nextStatsAt = 0;
         function updateUI() {
-            document.getElementById('p1Coins').textContent = gameState.players[0].coins;
-            document.getElementById('p2Coins').textContent = gameState.players[1].coins;
+            setText(document.getElementById('p1Coins'), gameState.players[0].coins);
+            setText(document.getElementById('p2Coins'), gameState.players[1].coins);
 
             // Pulse cooldown bar to show movement cadence in real time.
             const cooldownRemaining = ACTION_COOLDOWN - (Date.now() % ACTION_COOLDOWN);
             const cooldownPercent = (cooldownRemaining / ACTION_COOLDOWN) * 100;
 
             const cooldownBarFill = document.getElementById('cooldownBarFill');
-            cooldownBarFill.style.width = cooldownPercent + '%';
+            cooldownBarFill.style.transform = 'scaleX(' + cooldownPercent / 100 + ')';
 
             const cooldownText = document.getElementById('cooldownText');
-            cooldownText.textContent = (cooldownRemaining / 1000).toFixed(1) + 's';
+            setText(cooldownText, (cooldownRemaining / 1000).toFixed(1) + 's');
 
             const p1 = getTeamMetrics(1);
             const p2 = getTeamMetrics(2);
             const totalScore = p1.score + p2.score;
             const p1Edge = totalScore > 0 ? ((p1.score / totalScore) * 100) : 50;
 
-            document.getElementById('balanceMeta').innerHTML =
+            const meta =
                 `Passive income: +${COIN_TICK_AMOUNT}/sec | Buy cooldown: ${(BUYING_COOLDOWN / 1000).toFixed(1)}s | Prep: ${(READY_DURATION / 1000)}s<br>` +
                 `P1 HP ${p1.totalHP} | DPS ${p1.totalDps.toFixed(1)} | State S/E/D ${p1.seeking}/${p1.engaged}/${p1.defending} | Pressure ${p1.avgPressure.toFixed(1)}<br>` +
                 `P2 HP ${p2.totalHP} | DPS ${p2.totalDps.toFixed(1)} | State S/E/D ${p2.seeking}/${p2.engaged}/${p2.defending} | Pressure ${p2.avgPressure.toFixed(1)}<br>` +
                 `Live edge: P1 ${p1Edge.toFixed(0)}% vs P2 ${(100 - p1Edge).toFixed(0)}%`;
+
+            if (lastMeta !== meta) {
+                document.getElementById('balanceMeta').innerHTML = meta;
+                lastMeta = meta;
+            }
 
             // Update button states
             document.querySelectorAll('.pieceButton').forEach(button => {
@@ -1708,7 +1726,8 @@
                 const playerData = gameState.players[player - 1];
                 const cost = PIECE_DATA[pieceType].cost;
                 
-                button.disabled = playerData.coins < cost;
+                const disabled = playerData.coins < cost;
+                if (button.disabled !== disabled) button.disabled = disabled;
             });
         }
 
@@ -1716,7 +1735,11 @@
         function gameLoop() {
             update();
             render();
-            updateUI();
+            const now = performance.now();
+            if (now >= nextStatsAt) {
+                updateUI();
+                nextStatsAt = now + 95;
+            }
             requestAnimationFrame(gameLoop);
         }
 
